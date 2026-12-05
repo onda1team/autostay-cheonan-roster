@@ -1,0 +1,3365 @@
+{
+  "format": "autostay-roster-backup",
+  "version": 1,
+  "exportedAt": "2026-12-05T12:37:48.974Z",
+  "data": {
+    "people": [
+      {
+        "id": "s0",
+        "name": "효겸",
+        "kind": "staff",
+        "skill": [
+          "open",
+          "close"
+        ],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": false,
+        "max": 4
+      },
+      {
+        "id": "s1",
+        "name": "승환",
+        "kind": "staff",
+        "skill": [],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": false,
+        "max": 4,
+        "skillRank": 3
+      },
+      {
+        "id": "s2",
+        "name": "민수",
+        "kind": "staff",
+        "skill": [],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": false,
+        "max": 4,
+        "skillRank": 3
+      },
+      {
+        "id": "s3",
+        "name": "정섭",
+        "kind": "staff",
+        "skill": [
+          "open",
+          "close"
+        ],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": true,
+        "max": 5
+      },
+      {
+        "id": "s4",
+        "name": "병용",
+        "kind": "staff",
+        "skill": [
+          "open",
+          "close"
+        ],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": false,
+        "max": 4
+      },
+      {
+        "id": "s5",
+        "name": "성현",
+        "kind": "staff",
+        "skill": [
+          "open",
+          "close"
+        ],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": false,
+        "max": 4
+      },
+      {
+        "id": "s6",
+        "name": "우섭",
+        "kind": "staff",
+        "skill": [
+          "open",
+          "close"
+        ],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": false,
+        "max": 4
+      },
+      {
+        "id": "s7",
+        "name": "서준",
+        "kind": "staff",
+        "skill": [
+          "open",
+          "close"
+        ],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "manager": false,
+        "lead": false,
+        "max": 4
+      },
+      {
+        "id": "s10",
+        "name": "부장",
+        "kind": "staff",
+        "skill": [
+          "open"
+        ],
+        "roles": [
+          "open"
+        ],
+        "manager": true,
+        "lead": false,
+        "max": 4,
+        "skillRank": 2
+      },
+      {
+        "id": "p0",
+        "name": "현민",
+        "kind": "part",
+        "skill": [],
+        "roles": [
+          "am"
+        ],
+        "group": "weekday",
+        "max": 5
+      },
+      {
+        "id": "p1",
+        "name": "주형",
+        "kind": "part",
+        "skill": [],
+        "roles": [
+          "pm"
+        ],
+        "group": "weekday",
+        "max": 5
+      },
+      {
+        "id": "p2",
+        "name": "성민",
+        "kind": "part",
+        "skill": [],
+        "roles": [
+          "pm"
+        ],
+        "group": "weekend",
+        "max": 2
+      },
+      {
+        "id": "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+        "kind": "staff",
+        "name": "민성",
+        "manager": false,
+        "lead": false,
+        "skill": [],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "max": 4,
+        "group": null,
+        "rosterRanges": [
+          {
+            "from": "2026-12",
+            "to": null
+          }
+        ],
+        "skillRank": 3
+      },
+      {
+        "id": "fca8142e-8979-4a93-835c-21a4c9503233",
+        "kind": "staff",
+        "name": "정호",
+        "manager": false,
+        "lead": false,
+        "skillRank": 3,
+        "skill": [],
+        "roles": [
+          "open",
+          "close"
+        ],
+        "max": 4,
+        "group": null,
+        "rosterRanges": [
+          {
+            "from": "2026-12",
+            "to": null
+          }
+        ]
+      }
+    ],
+    "weeks": {
+      "2026-12-06": {
+        "staff": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "part": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "special": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "off": {
+          "s1": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "s0": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "s5": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "s4": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "s6": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "f294851c-0f97-43c2-8d59-1f0256b303a5": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "result": {
+          "staff": {
+            "days": [
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s2"
+                ]
+              ],
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s5"
+                ]
+              ],
+              [
+                [
+                  "s6",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "s10"
+                ],
+                [
+                  "s4",
+                  "s7"
+                ]
+              ],
+              [
+                [
+                  "s5",
+                  "s6",
+                  "s10"
+                ],
+                [
+                  "s2",
+                  "s4"
+                ]
+              ],
+              [
+                [
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s2",
+                  "s4"
+                ]
+              ],
+              [
+                [
+                  "s5",
+                  "s6",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s2",
+                  "s4"
+                ]
+              ],
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s5",
+                  "s6"
+                ]
+              ]
+            ],
+            "roles": [
+              "open",
+              "close"
+            ]
+          },
+          "part": {
+            "days": [
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p2"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p2"
+                ]
+              ]
+            ],
+            "roles": [
+              "am",
+              "pm"
+            ]
+          },
+          "policy": 2,
+          "rules": {
+            "leave": true,
+            "weekend": true,
+            "busy": true,
+            "operator": true,
+            "regular": true,
+            "lead": true,
+            "manager": true,
+            "part": true,
+            "streak": true,
+            "maxStreak": 5,
+            "managerExempt": false,
+            "preference": true,
+            "noQuickTurn": true
+          },
+          "roster": [
+            {
+              "id": "s0",
+              "name": "효겸",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s1",
+              "name": "승환",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s2",
+              "name": "민수",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s4",
+              "name": "병용",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s5",
+              "name": "성현",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s6",
+              "name": "우섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s7",
+              "name": "서준",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+              "kind": "staff",
+              "name": "민성",
+              "manager": false,
+              "lead": false,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "fca8142e-8979-4a93-835c-21a4c9503233",
+              "kind": "staff",
+              "name": "정호",
+              "manager": false,
+              "lead": false,
+              "skillRank": 3,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s3",
+              "name": "정섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": true,
+              "max": 5,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s10",
+              "name": "부장",
+              "kind": "staff",
+              "skill": [
+                "open"
+              ],
+              "roles": [
+                "open"
+              ],
+              "manager": true,
+              "lead": false,
+              "max": 4,
+              "skillRank": 2,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "p0",
+              "name": "현민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "am"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p1",
+              "name": "주형",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p2",
+              "name": "성민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekend",
+              "max": 2
+            }
+          ]
+        }
+      },
+      "2027-11-28": {
+        "staff": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "part": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "special": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "off": {},
+        "result": null
+      },
+      "2026-11-29": {
+        "staff": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "part": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "special": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "off": {
+          "s7": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "f294851c-0f97-43c2-8d59-1f0256b303a5": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "result": {
+          "staff": {
+            "days": [
+              [
+                [
+                  "s6",
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s5",
+                  "fca8142e-8979-4a93-835c-21a4c9503233"
+                ]
+              ],
+              [
+                [
+                  "s6",
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s5"
+                ]
+              ],
+              [
+                [
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "s6",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "s4",
+                  "s5",
+                  "s7",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s2"
+                ]
+              ],
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s5",
+                  "s6"
+                ]
+              ]
+            ],
+            "roles": [
+              "open",
+              "close"
+            ]
+          },
+          "part": {
+            "days": [
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p2"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p2"
+                ]
+              ]
+            ],
+            "roles": [
+              "am",
+              "pm"
+            ]
+          },
+          "policy": 2,
+          "rules": {
+            "leave": true,
+            "weekend": true,
+            "busy": true,
+            "operator": true,
+            "regular": true,
+            "lead": true,
+            "manager": true,
+            "part": true,
+            "streak": true,
+            "maxStreak": 5,
+            "managerExempt": false,
+            "preference": true,
+            "noQuickTurn": true
+          },
+          "roster": [
+            {
+              "id": "s0",
+              "name": "효겸",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s1",
+              "name": "승환",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s2",
+              "name": "민수",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s4",
+              "name": "병용",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s5",
+              "name": "성현",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s6",
+              "name": "우섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s7",
+              "name": "서준",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                true,
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+              "kind": "staff",
+              "name": "민성",
+              "manager": false,
+              "lead": false,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "fca8142e-8979-4a93-835c-21a4c9503233",
+              "kind": "staff",
+              "name": "정호",
+              "manager": false,
+              "lead": false,
+              "skillRank": 3,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s3",
+              "name": "정섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": true,
+              "max": 5,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s10",
+              "name": "부장",
+              "kind": "staff",
+              "skill": [
+                "open"
+              ],
+              "roles": [
+                "open"
+              ],
+              "manager": true,
+              "lead": false,
+              "max": 4,
+              "skillRank": 2,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "p0",
+              "name": "현민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "am"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p1",
+              "name": "주형",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p2",
+              "name": "성민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekend",
+              "max": 2
+            }
+          ]
+        }
+      },
+      "2026-12-20": {
+        "staff": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "part": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "special": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "off": {
+          "s1": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "s0": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "f294851c-0f97-43c2-8d59-1f0256b303a5": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "result": {
+          "staff": {
+            "days": [
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s5",
+                  "s6"
+                ]
+              ],
+              [
+                [
+                  "s0",
+                  "s1",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s5",
+                  "s6"
+                ]
+              ],
+              [
+                [
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "s7",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "s5",
+                  "s6",
+                  "s10"
+                ],
+                [
+                  "s2",
+                  "s4"
+                ]
+              ],
+              [
+                [
+                  "s7",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074"
+                ]
+              ],
+              [
+                [
+                  "s5",
+                  "s7",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s6",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074"
+                ]
+              ]
+            ],
+            "roles": [
+              "open",
+              "close"
+            ]
+          },
+          "part": {
+            "days": [
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p2"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p2"
+                ]
+              ]
+            ],
+            "roles": [
+              "am",
+              "pm"
+            ]
+          },
+          "policy": 2,
+          "rules": {
+            "leave": true,
+            "weekend": true,
+            "busy": true,
+            "operator": true,
+            "regular": true,
+            "lead": true,
+            "manager": true,
+            "part": true,
+            "streak": true,
+            "maxStreak": 5,
+            "managerExempt": false,
+            "preference": true,
+            "noQuickTurn": true
+          },
+          "roster": [
+            {
+              "id": "s0",
+              "name": "효겸",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ]
+            },
+            {
+              "id": "s1",
+              "name": "승환",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s2",
+              "name": "민수",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s4",
+              "name": "병용",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s5",
+              "name": "성현",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s6",
+              "name": "우섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s7",
+              "name": "서준",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+              "kind": "staff",
+              "name": "민성",
+              "manager": false,
+              "lead": false,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "fca8142e-8979-4a93-835c-21a4c9503233",
+              "kind": "staff",
+              "name": "정호",
+              "manager": false,
+              "lead": false,
+              "skillRank": 3,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s3",
+              "name": "정섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": true,
+              "max": 5,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s10",
+              "name": "부장",
+              "kind": "staff",
+              "skill": [
+                "open"
+              ],
+              "roles": [
+                "open"
+              ],
+              "manager": true,
+              "lead": false,
+              "max": 4,
+              "skillRank": 2,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "p0",
+              "name": "현민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "am"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p1",
+              "name": "주형",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p2",
+              "name": "성민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekend",
+              "max": 2
+            }
+          ]
+        }
+      },
+      "2026-12-13": {
+        "staff": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "part": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "special": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "off": {
+          "s0": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "f294851c-0f97-43c2-8d59-1f0256b303a5": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "result": {
+          "staff": {
+            "days": [
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s5",
+                  "s6"
+                ]
+              ],
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s6"
+                ]
+              ],
+              [
+                [
+                  "s5",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "s6",
+                  "s7",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1"
+                ]
+              ],
+              [
+                [
+                  "s4",
+                  "s5",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s2"
+                ]
+              ],
+              [
+                [
+                  "s7",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s2",
+                  "s4",
+                  "s5",
+                  "s6"
+                ]
+              ]
+            ],
+            "roles": [
+              "open",
+              "close"
+            ]
+          },
+          "part": {
+            "days": [
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p2"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p2"
+                ]
+              ]
+            ],
+            "roles": [
+              "am",
+              "pm"
+            ]
+          },
+          "policy": 2,
+          "rules": {
+            "leave": true,
+            "weekend": true,
+            "busy": true,
+            "operator": true,
+            "regular": true,
+            "lead": true,
+            "manager": true,
+            "part": true,
+            "streak": true,
+            "maxStreak": 5,
+            "managerExempt": false,
+            "preference": true,
+            "noQuickTurn": true
+          },
+          "roster": [
+            {
+              "id": "s0",
+              "name": "효겸",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s1",
+              "name": "승환",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s2",
+              "name": "민수",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s4",
+              "name": "병용",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s5",
+              "name": "성현",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s6",
+              "name": "우섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s7",
+              "name": "서준",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+              "kind": "staff",
+              "name": "민성",
+              "manager": false,
+              "lead": false,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "fca8142e-8979-4a93-835c-21a4c9503233",
+              "kind": "staff",
+              "name": "정호",
+              "manager": false,
+              "lead": false,
+              "skillRank": 3,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s3",
+              "name": "정섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": true,
+              "max": 5,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s10",
+              "name": "부장",
+              "kind": "staff",
+              "skill": [
+                "open"
+              ],
+              "roles": [
+                "open"
+              ],
+              "manager": true,
+              "lead": false,
+              "max": 4,
+              "skillRank": 2,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "p0",
+              "name": "현민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "am"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p1",
+              "name": "주형",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p2",
+              "name": "성민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekend",
+              "max": 2
+            }
+          ]
+        }
+      },
+      "2026-12-27": {
+        "staff": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "part": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "special": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "off": {
+          "s0": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "s5": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "s4": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "s6": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "f294851c-0f97-43c2-8d59-1f0256b303a5": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "result": {
+          "staff": {
+            "days": [
+              [
+                [
+                  "s4",
+                  "s5",
+                  "s7",
+                  "fca8142e-8979-4a93-835c-21a4c9503233"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "s3"
+                ]
+              ],
+              [
+                [
+                  "s4",
+                  "s5",
+                  "s7",
+                  "fca8142e-8979-4a93-835c-21a4c9503233"
+                ],
+                [
+                  "s0",
+                  "s1",
+                  "s2"
+                ]
+              ],
+              [
+                [
+                  "s5",
+                  "s6",
+                  "s10"
+                ],
+                [
+                  "s1",
+                  "s2",
+                  "s4"
+                ]
+              ],
+              [
+                [
+                  "s6",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s5",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074"
+                ]
+              ],
+              [
+                [
+                  "s6",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s0",
+                  "s2"
+                ]
+              ],
+              [
+                [
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3",
+                  "s10"
+                ],
+                [
+                  "s1",
+                  "s6",
+                  "s7"
+                ]
+              ],
+              [
+                [
+                  "s4",
+                  "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+                  "fca8142e-8979-4a93-835c-21a4c9503233",
+                  "s3"
+                ],
+                [
+                  "s0",
+                  "s2",
+                  "s7"
+                ]
+              ]
+            ],
+            "roles": [
+              "open",
+              "close"
+            ]
+          },
+          "part": {
+            "days": [
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p2"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [
+                  "p0"
+                ],
+                [
+                  "p1"
+                ]
+              ],
+              [
+                [],
+                [
+                  "p2"
+                ]
+              ]
+            ],
+            "roles": [
+              "am",
+              "pm"
+            ]
+          },
+          "policy": 2,
+          "rules": {
+            "leave": true,
+            "weekend": true,
+            "busy": true,
+            "operator": true,
+            "regular": true,
+            "lead": true,
+            "manager": true,
+            "part": true,
+            "streak": true,
+            "maxStreak": 5,
+            "managerExempt": false,
+            "preference": true,
+            "noQuickTurn": true
+          },
+          "roster": [
+            {
+              "id": "s0",
+              "name": "효겸",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                true,
+                false,
+                true,
+                false
+              ]
+            },
+            {
+              "id": "s1",
+              "name": "승환",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s2",
+              "name": "민수",
+              "kind": "staff",
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s4",
+              "name": "병용",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s5",
+              "name": "성현",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "id": "s6",
+              "name": "우섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s7",
+              "name": "서준",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": false,
+              "max": 4,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "573ed3f3-d976-42c3-abaa-edb9c3b23074",
+              "kind": "staff",
+              "name": "민성",
+              "manager": false,
+              "lead": false,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "skillRank": 3,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "fca8142e-8979-4a93-835c-21a4c9503233",
+              "kind": "staff",
+              "name": "정호",
+              "manager": false,
+              "lead": false,
+              "skillRank": 3,
+              "skill": [],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "max": 4,
+              "group": null,
+              "rosterRanges": [
+                {
+                  "from": "2026-12",
+                  "to": null
+                }
+              ],
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s3",
+              "name": "정섭",
+              "kind": "staff",
+              "skill": [
+                "open",
+                "close"
+              ],
+              "roles": [
+                "open",
+                "close"
+              ],
+              "manager": false,
+              "lead": true,
+              "max": 5,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "s10",
+              "name": "부장",
+              "kind": "staff",
+              "skill": [
+                "open"
+              ],
+              "roles": [
+                "open"
+              ],
+              "manager": true,
+              "lead": false,
+              "max": 4,
+              "skillRank": 2,
+              "off": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            {
+              "id": "p0",
+              "name": "현민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "am"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p1",
+              "name": "주형",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekday",
+              "max": 5
+            },
+            {
+              "id": "p2",
+              "name": "성민",
+              "kind": "part",
+              "skill": [],
+              "roles": [
+                "pm"
+              ],
+              "group": "weekend",
+              "max": 2
+            }
+          ]
+        }
+      }
+    },
+    "active": "2026-11-29",
+    "month": "2026-12",
+    "rosterRules": 2,
+    "rotation": null,
+    "fixedPart": {
+      "opening": "p0",
+      "weekdayClose": "p1",
+      "weekendClose": "p2"
+    },
+    "skillOrder": [
+      "s3",
+      "s10",
+      "s6",
+      "s5",
+      "s0",
+      "s4",
+      "s7",
+      "s1",
+      "s2",
+      "573ed3f3-d976-42c3-abaa-edb9c3b23074"
+    ],
+    "skillProfiles": {
+      "s4": {
+        "title": "프로",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s2": {
+        "title": "프로",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s5": {
+        "title": "주임",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s1": {
+        "title": "프로",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s7": {
+        "title": "프로",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "573ed3f3-d976-42c3-abaa-edb9c3b23074": {
+        "title": "프로",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s10": {
+        "title": "부장",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s6": {
+        "title": "선임",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s0": {
+        "title": "주임",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "fca8142e-8979-4a93-835c-21a4c9503233": {
+        "title": "프로",
+        "started": "",
+        "preference": "off2x3"
+      },
+      "s3": {
+        "title": "책임",
+        "started": "",
+        "preference": "off2x3"
+      }
+    },
+    "skillVisibility": {
+      "start": false,
+      "title": false
+    },
+    "rulesByMonth": {
+      "2026-12": {
+        "leave": true,
+        "weekend": true,
+        "busy": true,
+        "operator": true,
+        "regular": true,
+        "lead": true,
+        "manager": true,
+        "part": true,
+        "streak": true,
+        "maxStreak": 5,
+        "managerExempt": false,
+        "preference": true,
+        "noQuickTurn": true
+      }
+    }
+  },
+  "pendingRequiredLeave": []
+}
