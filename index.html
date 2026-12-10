@@ -617,7 +617,9 @@ function rosterXlsx(month,weeks,labels,range=null){
   const merges=['A1:O1'];let rows='',i=0;
   const c=(r,k,t,s)=>'<c r="'+col(k)+r+'" t="inlineStr" s="'+s+'"><is><t xml:space="preserve">'+esc(t)+'</t></is></c>';
   function row(items,height){i++;rows+='<row r="'+i+'" ht="'+height+'" customHeight="1">'+items.map(([k,t,s])=>c(i,k,t,s)).join('')+'</row>';}
-  const [yr,mo]=month.split('-');row([[0,'AUTOSTAY 천안아산점 · '+(range?range+' 5주 근무표':yr+'년 '+Number(mo)+'월 근무표'),1]],25);
+  const [yr,mo]=month.split('-'),complete=weeks.filter(w=>w.cells).length,partial=complete<weeks.length;
+  const title=range?range+' 5주 근무표':yr+'년 '+Number(mo)+'월 근무표';
+  row([[0,'AUTOSTAY 천안아산점 · '+title+(partial?' · 부분 편성 '+complete+'/'+weeks.length+'주':''),1]],25);
   for(const w of weeks){
     const r=i+1,head=[[0,'일자',2]];
     for(let d=0;d<7;d++){
@@ -625,6 +627,12 @@ function rosterXlsx(month,weeks,labels,range=null){
       merges.push(col(l)+r+':'+col(h)+r);head.push([l,Number(parts[1])+'월 '+Number(parts[2])+'일',BRANCH_WEEKEND(new Date(w.dates[d]+'T00:00:00Z').getUTCDay())?3:2],[h,'',2]);
     }
     row(head,22);
+    if(!w.cells){
+      row([[0,'미편성: 이 주에는 확정된 배정이 없습니다.',6]],24);
+      merges.push('A'+i+':O'+i);
+      row([],7);
+      continue;
+    }
     labels.forEach((label,j)=>{
       const line=[[0,label,j===4||j===5?5:j===6?6:4]],r=i+1;
       for(let d=0;d<7;d++){
@@ -1481,14 +1489,15 @@ function packXlsx(files){
  function excelView(){
   const done=exportableWeeks().length,total=monthWeeks().length;
   $('csv').disabled=!done;
-  $('excelStatus').textContent=!done?'근무표를 만들면 엑셀로 받을 수 있어요.':done<total?total+'주 중 편성이 끝난 '+done+'주를 엑셀로 받을 수 있어요.':'';
+  $('excelStatus').textContent=!done?'근무표를 만들면 엑셀로 받을 수 있어요.':done<total?total+'주 중 '+done+'주 편성 완료. 엑셀에는 미편성 주도 표시돼요.':'';
  }
  $('csv').onclick=()=>{
-  const valid=exportableWeeks().map(start=>[start,weekData(start)]);
-  if(!valid.length)return;
+  const completed=new Set(exportableWeeks()),all=monthWeeks();
+  if(!completed.size)return;
   const month=holder.month;
-  const dates=valid.map(([start,v])=>({dates:DAYS.map((d,i)=>datePlus(start,i)),cells:scheduleRows(v,start)}));
-  const range=rollingStart(),bytes=rosterXlsx(month,dates,labels,range?range+' ~ '+datePlus(range,34):null),url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=el('a');a.href=url;a.download='오토스테이_천안아산점_'+(range||month)+'_근무표.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  const dates=all.map(start=>({dates:DAYS.map((d,i)=>datePlus(start,i)),cells:completed.has(start)?scheduleRows(weekData(start),start):null}));
+  const partial=completed.size<all.length;
+  const range=rollingStart(),bytes=rosterXlsx(month,dates,labels,range?range+' ~ '+datePlus(range,34):null),url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=el('a');a.href=url;a.download='오토스테이_천안아산점_'+(range||month)+(partial?'_부분편성':'')+'_근무표.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
  };
 
  function fillPrintCell(td,list,kind,circleLeaveName=false){
