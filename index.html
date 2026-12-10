@@ -48,6 +48,7 @@
 
 main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;padding:8px 13px;border-radius:11px}
 .hero small{font-size:12px}.hero h1{font-size:clamp(17px,3.5vw,21px);margin:0;line-height:1.2;letter-spacing:-.045em}
+.schedule-actions{display:grid;gap:6px}.schedule-actions button{width:100%}#variantPanel{margin:12px 0}#variantPreview{max-height:330px;overflow:auto}#variantPreview:not(:empty){margin-bottom:10px}
 #monthPanel{display:flex;align-items:end;flex-wrap:wrap;gap:9px 18px;padding:12px 16px;margin-top:8px}
 #monthPanel h2{font-size:18px;align-self:center}.period-controls{display:grid;grid-template-columns:minmax(90px,110px) minmax(76px,90px);align-items:end;gap:7px;margin:0}
 #monthPanel input[type=date]{min-height:36px;padding:5px 8px}#periodSummary{margin:0;flex-basis:100%}#monthPanel select{min-height:36px;padding:5px 8px}.roster-fields{display:grid;grid-template-columns:minmax(125px,240px) minmax(75px,110px) max-content max-content;gap:8px;align-items:end;margin:10px 0}
@@ -156,7 +157,8 @@ body[data-roster-drag="true"] .delete-tray{position:fixed;z-index:3;inset:auto m
 <div class="row leave-actions"><button id="addLeave" class="primary" type="button" disabled>필수 휴무 추가</button><span id="leaveStatus" role="status" class="quiet"></span></div>
 <div class="leave-records"><h3>등록된 필수 휴무</h3><div id="leaveSummary"></div></div>
 </section>
-<section class="card" id="schedulePanel"><div class="row split"><h2 id="scheduleTitle">월간 근무표</h2><button id="generate" class="primary">근무표 만들기</button></div><p class="quiet">위에서 체크한 조건으로 선택한 기간의 근무표를 만들어요. 새로 만들면 같은 기간의 기존 결과가 바뀌어요.</p><p id="monthStatus" class="quiet" role="status"></p></section>
+<section class="card" id="schedulePanel"><div class="row split"><h2 id="scheduleTitle">월간 근무표</h2><div class="schedule-actions"><button id="generate" class="primary">근무표 만들기</button><button id="generateVariant" type="button">다른 경우의 수로 만들기</button></div></div>
+<div id="variantPanel" hidden><p id="variantStatus" class="quiet" role="status"></p><div id="variantPreview" class="tableWrap"></div><div class="row"><button id="applyVariant" type="button" class="primary" hidden>이 근무표 적용</button><button id="closeVariant" type="button">닫기</button></div></div><p class="quiet">위에서 체크한 조건으로 선택한 기간의 근무표를 만들어요. 새로 만들면 같은 기간의 기존 결과가 바뀌어요.</p><p id="monthStatus" class="quiet" role="status"></p></section>
 <section class="card" id="result" hidden><h2>주차별 편성 결과</h2><label class="review-week">상세 보기 <select id="resultWeek" aria-label="결과를 볼 주"></select></label><p id="status" role="status"></p><div id="alternativePanel" hidden><button id="findAlternative" type="button">다른 배치 찾기</button><p id="alternativeStatus" class="quiet" role="status"></p><div id="alternativePreview"></div><button id="applyAlternative" type="button" class="primary" hidden>이 배치 적용</button></div><p id="appliedAlternative" class="quiet" role="status"></p><div class="tableWrap" id="out"></div><div id="summary"></div></section>
 <section class="print-panel" id="printPanel">
 <div class="row split"><h2>근무표 미리보기</h2><div class="row"><label class="preview-picker">근무자 선택 <select id="previewPerson"><option value="">전체 근무자</option></select></label><button type="button" class="primary" id="printNow">A4 한 장 인쇄</button></div></div>
@@ -353,7 +355,7 @@ function mixWeeklyShifts(rows,staff,options={}){
  if(!best)return null;
  return {uneven:best.uneven,days:best.selected.map(({am,pm})=>[names.filter((_,i)=>am&(1<<i)),names.filter((_,i)=>pm&(1<<i))])};
 }
-function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,searchScale=1,prefCycle=null,dayOffset=0){
+function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,searchScale=1,prefCycle=null,dayOffset=0,variantSeed=0){
  const weekday=d=>(d+dayOffset)%7, dayName=d=>DAYS[weekday(d)];
  const rules={...BRANCH_RULES,...settings};
  const mgr=staff.findIndex(p=>p.manager),lead=staff.findIndex(p=>p.lead);
@@ -475,7 +477,14 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
    }
    if(pair){
     const ids=staff.map((_,i)=>i).filter(i=>set&(1<<i));
-    rows.push({ids,pair,rank:Math.abs(target-n)*20+dist+2*ids.filter(i=>prior[staff[i].id]?.includes(d)).length});
+    // Keep headcount targets dominant; explore different team choices within those targets.
+    let variation=0;
+    if(variantSeed){
+     let hash=Math.imul(set^(d+1)*2654435761^variantSeed,2246822519);
+     hash=Math.imul(hash^(hash>>>13),3266489917);
+     variation=((hash^(hash>>>16))>>>0)%1000/250;
+    }
+    rows.push({ids,pair,rank:Math.abs(target-n)*20+dist+2*ids.filter(i=>prior[staff[i].id]?.includes(d)).length+variation});
    }
   }return rows.sort((a,b)=>a.rank-b.rank);
  });
@@ -1183,13 +1192,13 @@ function packXlsx(files){
   staffResult?.days?.forEach((line,d)=>line.flat().forEach(id=>(map[id]??=[]).push(d)));
   return map;
  }
- function calculateWeek(start,{previous,keepNext=false,nextOff=null,extended=false}={}){
+ function calculateWeek(start,{previous,keepNext=false,nextOff=null,extended=false,variantSeed=0}={}){
   const off=weekOff(start),offset=weekday(start,0),prior=workedDays(previous??adjacentStaff(datePlus(start,-7)));
   const following=keepNext?workedDays(adjacentStaff(datePlus(start,7))):{};
   const rules=monthRules();
   const roster=activeRoster().map(p=>({...p,off:rules.leave?(off[p.id]||Array(7).fill(false)):Array(7).fill(false)}));
   const cycle={first:(+asDate(start)-Date.UTC(2026,10,29+offset))%(14*utcDay)===0,nextOff:weekOff(datePlus(start,7))};
-  const staff=scheduleBranch(roster.map(p=>({...p,workPreference:holder.skillProfiles?.[p.id]?.preference})),prior,following,rules,nextOff,extended?2:1,cycle,offset);
+  const staff=scheduleBranch(roster.map(p=>({...p,workPreference:holder.skillProfiles?.[p.id]?.preference})),prior,following,rules,nextOff,extended?2:1,cycle,offset,variantSeed);
   const part=rules.part?scheduleFixedPart(activePeople(),holder.fixedPart,rules.leave?off:{},offset):{days:DAYS.map(()=>[[],[]]),roles:['am','pm']};
   const fixedIds=new Set(rules.part?Object.values(holder.fixedPart):[]);
   return {staff,part,policy:2,rules,roster:JSON.parse(JSON.stringify([...roster,...activePeople().filter(p=>p.kind==='part'&&fixedIds.has(p.id))]))};
@@ -1250,6 +1259,7 @@ function packXlsx(files){
  }
  function setMonth(month,{keepStart=false}={}){
    if(!/^\d{4}-\d{2}$/.test(month)||!Number.isFinite(+asDate(month+'-01')))return;
+   resetVariant();
    holder.month=month;
    if(!keepStart||!rollingStart())delete holder.scheduleStart;
    const [year,m]=month.split('-'), years=$('scheduleYear');
@@ -1285,6 +1295,7 @@ function packXlsx(files){
  };
  function dateInPeriod(iso,weeks){return iso>=weeks[0]&&iso<=datePlus(weeks.at(-1),6);}
  $('generate').onclick=()=>{
+  resetVariant();
   const covered=monthWeeks();
   const pending=[...leaveDrafts.entries()].find(([k,v])=>[...v].some(iso=>dateInPeriod(iso,covered))&&holder.people.some(p=>p.id===k.slice(8)&&isActive(p,k.slice(0,7))));
   if(pending&&monthRules().leave){
@@ -1306,7 +1317,80 @@ function packXlsx(files){
   const next=firstInvalid||all[0];$('resultWeek').value=next;weekChange(next);showMonthStatus();
   $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
  };
- let alternative=null;
+ let alternative=null, variant=null, variantSeed=0, variantRun=0;
+ const recentVariants=new Set();
+ const assignmentKey=result=>JSON.stringify(['staff','part'].map(kind=>result?.[kind]?.days?.map(shifts=>shifts.map(ids=>ids.slice().sort()))??null));
+ const rangeKey=entries=>JSON.stringify(entries.map(([start,res])=>[start,assignmentKey(res)]));
+ function resetVariant(){
+  ++variantRun;variant=null;$('variantPanel').hidden=true;$('variantStatus').textContent='';
+  $('variantPreview').replaceChildren();$('applyVariant').hidden=true;$('generateVariant').disabled=false;
+ }
+ $('closeVariant').onclick=resetVariant;
+ $('generateVariant').onclick=()=>{
+  resetVariant();
+  const token=variantRun, all=monthWeeks(), status=$('variantStatus');
+  $('variantPanel').hidden=false;
+  const issue=rosterError();
+  if(issue){status.textContent=issue;return;}
+  if(monthRules().leave&&[...leaveDrafts.values()].some(dates=>[...dates].some(iso=>dateInPeriod(iso,all)))){
+   status.textContent='먼저 선택한 필수 휴무를 추가해 주세요.';return;
+  }
+  const source=JSON.stringify(holder), baseline=rangeKey(all.map(start=>[start,holder.weeks[start]?.result]));
+  const sourceDrafts=JSON.stringify([...leaveDrafts].map(([k,v])=>[k,[...v]]));
+  let tries=0, lastError='';
+  $('generateVariant').disabled=true;status.textContent='같은 조건으로 다른 배치를 찾는 중이에요…';
+  function attempt(){
+   if(token!==variantRun)return;
+   if(source!==JSON.stringify(holder)||sourceDrafts!==JSON.stringify([...leaveDrafts].map(([k,v])=>[k,[...v]]))){
+    resetVariant();return;
+   }
+   const entries=[], seed=++variantSeed;
+   for(const [i,start] of all.entries()){
+    const result=calculateWeek(start,{previous:entries.at(-1)?.[1].staff,keepNext:i===all.length-1,variantSeed:seed+i*101});
+    if(!weekReady(result)){lastError=result.staff.error||result.part.error||'';break;}
+    entries.push([start,result]);
+   }
+   if(entries.length===all.length){
+    refineShifts(entries);
+    const signature=rangeKey(entries);
+    if(signature!==baseline&&!recentVariants.has(signature)){
+     if(recentVariants.size>=30)recentVariants.delete(recentVariants.values().next().value);
+     recentVariants.add(signature);variant={entries,source,sourceDrafts};
+     const table=el('table'),body=el('tbody'),head=el('tr');
+     for(const label of ['날짜','오픈','마감','오픈 알바','마감 알바'])head.append(el('th',label));
+     const header=el('thead');header.append(head);table.append(header,body);
+     let changed=0;
+     for(const [start,res] of entries){
+      const old=holder.weeks[start]?.result, names=new Map(res.roster.map(p=>[p.id,p.name]));
+      res.staff.days.forEach((shifts,d)=>{
+       const arr=[...shifts,...res.part.days[d]], prior=[...(old?.staff.days?.[d]??[[],[]]),...(old?.part.days?.[d]??[[],[]])];
+       if(old?.staff.days&&old?.part.days&&JSON.stringify(arr.map(x=>x.slice().sort()))===JSON.stringify(prior.map(x=>x.slice().sort())))return;
+       const line=el('tr');line.append(el('th',datePlus(start,d)+' ('+DAYS[weekday(start,d)]+')'));
+       for(const ids of arr)line.append(el('td',ids.map(id=>names.get(id)).join(' · ')||'—'));
+       body.append(line);changed++;
+      });
+     }
+     $('variantPreview').append(table);
+     status.textContent='다른 근무표를 찾았어요. 달라지는 날짜 '+changed+'일만 보여요. 적용 전에는 기존 표가 바뀌지 않아요.';
+     $('applyVariant').hidden=false;$('generateVariant').disabled=false;return;
+    }
+   }
+   if(++tries<3){setTimeout(attempt,0);return;}
+   $('generateVariant').disabled=false;
+   status.textContent='같은 조건에서 다른 표를 찾지 못했어요. 기존 표는 그대로예요.'+(lastError?' '+lastError:'');
+  }
+  setTimeout(attempt,0);
+ };
+ $('applyVariant').onclick=()=>{
+  if(!variant)return;
+  if(variant.source!==JSON.stringify(holder)||variant.sourceDrafts!==JSON.stringify([...leaveDrafts].map(([k,v])=>[k,[...v]]))){
+   resetVariant();$('variantPanel').hidden=false;$('variantStatus').textContent='편성 정보가 바뀌었어요. 다시 다른 경우의 수를 만들어 주세요.';return;
+  }
+  for(const [start,result] of variant.entries)weekFor(start).result=result;
+  const saved=save();resetVariant();resultView();showMonthStatus();
+  $('variantPanel').hidden=false;
+  $('variantStatus').textContent=saved?'선택한 기간에 새 근무표를 적용했어요.':'이 화면에는 적용했지만 브라우저에 저장하지 못했어요.';
+ };
  const weekReady=r=>!!(r?.staff.days&&r?.part.days);
  const labelWeek=start=>start.slice(5).replace('-','/')+'~'+datePlus(start,6).slice(5).replace('-','/');
  function clearAlternative(){
