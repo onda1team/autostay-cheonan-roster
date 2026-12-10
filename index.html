@@ -161,10 +161,11 @@ body[data-roster-drag="true"] .delete-tray{position:fixed;z-index:3;inset:auto m
 <div id="variantPanel" hidden><p id="variantStatus" class="quiet" role="status"></p><div id="variantPreview" class="tableWrap"></div><div class="row"><button id="applyVariant" type="button" class="primary" hidden>이 근무표 적용</button><button id="closeVariant" type="button">닫기</button></div></div><p class="quiet">위에서 체크한 조건으로 선택한 기간의 근무표를 만들어요. 새로 만들면 같은 기간의 기존 결과가 바뀌어요.</p><p id="monthStatus" class="quiet" role="status"></p></section>
 <section class="card" id="result" hidden><h2>주차별 편성 결과</h2><label class="review-week">상세 보기 <select id="resultWeek" aria-label="결과를 볼 주"></select></label><p id="status" role="status"></p><div id="alternativePanel" hidden><button id="findAlternative" type="button">다른 배치 찾기</button><p id="alternativeStatus" class="quiet" role="status"></p><div id="alternativePreview"></div><button id="applyAlternative" type="button" class="primary" hidden>이 배치 적용</button></div><p id="appliedAlternative" class="quiet" role="status"></p><div class="tableWrap" id="out"></div><div id="summary"></div></section>
 <section class="print-panel" id="printPanel">
-<div class="row split"><h2>근무표 미리보기</h2><div class="row"><label class="preview-picker">근무자 선택 <select id="previewPerson"><option value="">전체 근무자</option></select></label><button type="button" class="primary" id="printNow">A4 한 장 인쇄</button></div></div>
+<div class="row split"><h2>근무표 미리보기</h2><div class="row"><label class="preview-picker">근무자 선택 <select id="previewPerson"><option value="">전체 근무자</option></select></label><button type="button" class="primary" id="printNow">A4 한 장 인쇄</button><button type="button" id="csv" disabled>엑셀 다운로드</button></div></div>
 <p class="muted">편성하지 않은 주는 ‘미편성’으로 표시됩니다. A4 인쇄에는 미리보기에서 선택한 근무자만 나오며, 엑셀은 전체 근무표로 내려받아요.</p>
-<details id="printOptions"><summary>인쇄 범위 및 엑셀</summary>
-<div class="print-controls"><label>첫 주 시작일<input type="date" id="printStart"></label><label>인쇄 주수<select id="printWeeks"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option></select></label><button id="csv" disabled>엑셀 다운로드</button></div>
+<p id="excelStatus" class="quiet" aria-live="polite"></p>
+<details id="printOptions"><summary>인쇄 범위 설정</summary>
+<div class="print-controls"><label>첫 주 시작일<input type="date" id="printStart"></label><label>인쇄 주수<select id="printWeeks"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option></select></label></div>
 </details>
 <details id="backupOptions"><summary>근무표 데이터 백업</summary>
 <div class="print-controls"><button type="button" id="downloadBackup">기록 백업 다운로드</button><label>백업 복원<input type="file" id="restoreBackup" accept=".json,application/json"></label></div>
@@ -798,7 +799,7 @@ function packXlsx(files){
  function labelOf(p){return p.kind==='staff'?(p.lead?'책임 · 주 5일':p.manager?'부장 · 주 4일':'직원 · 주 4일'):'알바';}
  function shownDate(d){const s=datePlus(holder.active,d).split('-');return Number(s[1])+'/'+Number(s[2])+'('+DAYS[weekday(holder.active,d)]+')';}
  function updateCount(){const r=monthRules();$('count').textContent=[r.busy?'일·월·금·토 우선 배치':'요일 우선 배치 끔',r.weekend?'토·일 각각 직원 7~8명':'토·일 인원 제한 없음',r.part?'고정 알바 배치':'고정 알바 배치 안 함'].join(' · ');}
- function invalidate(){const w=getWeek();w.result=null;save();$('result').hidden=true;$('csv').disabled=true;updateCount();printView();showMonthStatus();}
+ function invalidate(){const w=getWeek();w.result=null;save();$('result').hidden=true;updateCount();printView();showMonthStatus();}
  function resetEdit(){editing=null;$('add').reset();$('staffConfig').open=false;$('cancelEdit').hidden=true;$('savePerson').textContent='직원 추가';toggleKind();}
  function toggleKind(){const part=$('kind').value==='part';$('staffConfig').hidden=part;$('partConfig').hidden=!part;$('partMax').disabled=!part;}
  $('kind').onchange=toggleKind;
@@ -1461,7 +1462,7 @@ function packXlsx(files){
  }
  function resultView(){
   clearAlternative();$('appliedAlternative').textContent='';
-  const w=weekData(holder.active), res=w.result;$('alternativePanel').hidden=!res||weekReady(res);$('result').hidden=!res;$('csv').disabled=res?.policy!==2||!res?.staff.days||!res?.part.days;if(!res){printView();return;}
+  const w=weekData(holder.active), res=w.result;$('alternativePanel').hidden=!res||weekReady(res);$('result').hidden=!res;if(!res){printView();return;}
   const st=$('status');st.replaceChildren();if(res.policy!==2)st.append(el('p','이전 조건의 결과예요. 새 필수 조건으로 다시 편성해 주세요.','alert'));
   for(const [kind,label] of [['staff','직원'],['part','알바']])st.append(el('span',label+': '+(res[kind].error||'조건 충족'),res[kind].error?'alert':'badge'),el('br'));
   const out=$('out');out.replaceChildren();const t=el('table'),th=el('thead'),hr=el('tr');hr.append(el('th','구분'));DAYS.forEach((_,d)=>hr.append(el('th',shownDate(d),isWeekend(weekday(holder.active,d))?'weekend':'')));th.append(hr);t.append(th);const b=el('tbody');const data=scheduleRows(w,holder.active);
@@ -1471,9 +1472,21 @@ function packXlsx(files){
   });t.append(b);out.append(t);
   const stats=$('summary');stats.replaceChildren(el('p','✓ 오픈·마감 단독 조작 가능 · (필수) 요청 휴무','quiet'));printView();
  }
+ function exportableWeeks(){
+  return monthWeeks().filter(start=>{
+   const res=holder.weeks[start]?.result;
+   return res?.policy===2&&!!res.staff.days&&!!res.part.days;
+  });
+ }
+ function excelView(){
+  const done=exportableWeeks().length,total=monthWeeks().length;
+  $('csv').disabled=!done;
+  $('excelStatus').textContent=!done?'근무표를 만들면 엑셀로 받을 수 있어요.':done<total?total+'주 중 편성이 끝난 '+done+'주를 엑셀로 받을 수 있어요.':'';
+ }
  $('csv').onclick=()=>{
-  const w=getWeek();if(w.result?.policy!==2||!w.result?.staff.days||!w.result.part.days)return;
-  const month=holder.month,valid=monthWeeks().map(start=>[start,weekData(start)]).filter(([,v])=>v?.result?.policy===2&&v.result.staff.days&&v.result.part.days);
+  const valid=exportableWeeks().map(start=>[start,weekData(start)]);
+  if(!valid.length)return;
+  const month=holder.month;
   const dates=valid.map(([start,v])=>({dates:DAYS.map((d,i)=>datePlus(start,i)),cells:scheduleRows(v,start)}));
   const range=rollingStart(),bytes=rosterXlsx(month,dates,labels,range?range+' ~ '+datePlus(range,34):null),url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=el('a');a.href=url;a.download='오토스테이_천안아산점_'+(range||month)+'_근무표.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
  };
@@ -1515,7 +1528,7 @@ function packXlsx(files){
  }
  $('previewPerson').onchange=e=>{previewPersonId=e.target.value;printView();};
  function printView(){
-   const root=$('printSheet');if(!root)return;root.replaceChildren();
+   const root=$('printSheet');if(!root)return;excelView();root.replaceChildren();
    const span=Number($('printWeeks').value)||5;root.dataset.weeks=String(span);const end=datePlus(printStart,span*7-1),person=printFilter(span);
    const stamp=rollingStart()?'5주':holder.month.replace('-','.');
    root.append(el('div','AUTOSTAY 천안아산점 · '+stamp+' 근무표'+(person?' · '+person.name:''),'print-name'));
