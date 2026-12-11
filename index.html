@@ -102,6 +102,8 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 .leave-owner{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.leave-summary-row button.leave-person-clear{color:#8c2720;background:#fff1ef;border:1px solid #e6c2be;border-radius:7px;font-size:18px;line-height:1;padding:0 7px;min-width:28px}.leave-person-clear:hover{background:#fbdedb}
 .preview-picker{display:flex;gap:6px;align-items:center;font-weight:750;font-size:13px}.preview-picker select{width:auto;max-width:180px}.print-panel .row button{white-space:nowrap}
 .requested-date-ring{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;padding-inline:1px;border:1.5px solid #c82323;border-radius:50%;color:#a31818;font-weight:850;line-height:1;vertical-align:middle}@media print{.requested-date-ring{min-width:1.4em;height:1.4em;border-width:.35mm}}
+.print-table .preview-worker-name{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.print-sheet .all-preview-name{color:#000}
 .requested-name-ring{display:inline-block;border:1.3px solid #c82323;border-radius:50%;padding:0 .25em;line-height:1.05;white-space:nowrap}@media print{.requested-name-ring{border-width:.27mm;padding-inline:.22em}}
 
 .app-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;max-width:420px}
@@ -150,7 +152,7 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 #archiveImportTop{margin:12px 0 0}#archiveImportTop p{margin:4px 0}
 .annual-drag-grip{position:absolute;top:0;left:0;line-height:1;padding:5px 3px;touch-action:none;cursor:grab;font-size:.8rem;color:inherit;opacity:.8;user-select:none}.annual-sign[draggable=true]{padding-top:16px}.annual-sign[data-dragging=true]{opacity:.55}
 .annual-roster-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;margin-top:6px}.annual-roster-actions button,.annual-roster-actions summary{font-size:.82rem}.annual-roster-actions button{margin:2px}.annual-roster-actions details{min-width:0}
-.annual-carry{display:flex;align-items:end;flex-wrap:wrap;gap:3px 10px;margin:8px 0 12px}.annual-carry p{flex-basis:100%;margin:1px 0}.annual-carry .preview-picker{font-size:.83rem}.annual-sign .sign-estimate{font-size:clamp(9px,2.4vw,12px);color:#d0e5e7}
+.annual-carry{display:flex;align-items:end;flex-wrap:wrap;gap:3px 10px;margin:8px 0 12px}.annual-carry p{flex-basis:100%;margin:1px 0}.annual-carry .preview-picker{font-size:.83rem}.annual-holiday-forecast{font-size:clamp(.58rem,2.35vw,.77rem);color:#dcecff;line-height:1.18;max-width:100%;overflow-wrap:anywhere;font-weight:650}.annual-holiday-summary{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-top:8px;padding:6px 0}.annual-holiday-summary strong{white-space:normal}.annual-sign .sign-estimate{font-size:clamp(9px,2.4vw,12px);color:#d0e5e7}
 .annual-sign .sign-unknown{font-size:clamp(8px,2.45vw,12px);color:#d0e5e7;text-shadow:none}
 #skillPanel.skill-roster-only :is(.skill-head,.skill-row){grid-template-columns:minmax(65px,.75fr) minmax(115px,1fr) minmax(150px,1.45fr) minmax(115px,1fr)}
 #skillPanel.skill-roster-only .skill-row>*{grid-column:auto;grid-row:auto}
@@ -186,6 +188,33 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 .annual-record-delete{font-size:12px;min-height:34px;padding:4px 8px;white-space:nowrap}
 #staffView .neon-name .hire-missing,.annual-roster-neon .annual-sign .hire-missing{display:inline-block;max-width:100%;padding:2px 4px;border-radius:4px;background:#3a2c13;color:#ffe292;border:1px solid #b68b41;font-weight:750;font-size:clamp(8px,2.35vw,12px);line-height:1.08;overflow-wrap:anywhere;text-shadow:none}
 #forceCalendar button{white-space:nowrap}#forceCalendar button small{display:block;font-size:.65rem;line-height:1.2}#forceCalendar button[data-shift=close]:not([data-pending=true]){background:#f5e7ff;color:#4b235d}
+
+#largeRosterPreview{box-sizing:border-box;background:#f1f5f3;color:#182923;border:1px solid #d0ddd6;border-radius:14px;width:calc(100% - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none;padding:0;overflow:hidden}
+#largeRosterPreview[open]{display:flex;flex-direction:column}
+#largeRosterPreview::backdrop{background:rgba(10,27,22,.65)}
+body:has(#largeRosterPreview[open]){overflow:hidden}
+.large-preview-header{background:#fff;flex:none;border-bottom:1px solid #dce6e2;padding:12px 16px}
+.large-preview-title,.large-preview-controls,.large-preview-modes{display:flex;align-items:center;gap:8px}
+.large-preview-title,.large-preview-controls{justify-content:space-between;flex-wrap:wrap}
+.large-preview-title h2{font-size:1.2rem;margin:0}
+.large-preview-controls{margin-top:6px}
+.large-preview-controls button,.large-preview-title button{min-height:40px;font-size:.875rem}
+.large-preview-modes button[aria-pressed="true"]{background:#dcefe7;border-color:#548473;color:#143a2e;font-weight:750}
+#largePreviewScroll{flex:1;min-height:0;overflow:auto;padding:12px 16px;overscroll-behavior:contain}
+#largePreviewScroll .print-sheet{box-sizing:border-box;min-width:0}
+#largePreviewScroll .print-table{font-size:clamp(.875rem,1.25vw,1.125rem)}
+#largePreviewScroll .print-table td,#largePreviewScroll .print-table th{padding:5px 3px}
+@media(max-width:600px){
+ #largeRosterPreview{width:100%;height:100dvh;border:0;border-radius:0}
+ .large-preview-header{padding:8px}
+ .large-preview-controls,.large-preview-modes{gap:4px}
+ .large-preview-controls button{padding-inline:8px}
+ #largePreviewScroll{padding:8px}
+}
+@media print{#largeRosterPreview,#largeRosterPreview::backdrop{display:none!important}}
+
+#out table th,#out table td,#out .weekly-result-token{color:#000}
+#out .weekly-result-token{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 </style></head><body><main>
 <header class="hero"><small>오토스테이 천안아산점</small><h1>근무표 · 연차표</h1></header>
 <div class="app-tabs" role="tablist" aria-label="관리 화면"><button id="rosterTab" type="button" role="tab" aria-selected="true" aria-controls="rosterView">근무표</button><button id="leaveTab" type="button" role="tab" aria-selected="false" aria-controls="annualView" tabindex="-1">연차표</button><button id="staffTab" type="button" role="tab" aria-selected="false" aria-controls="staffView" tabindex="-1">직원 관리</button></div>
@@ -228,7 +257,7 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 <div id="variantPanel" hidden><p id="variantStatus" class="quiet" role="status"></p><div id="variantPreview" class="tableWrap"></div><div class="row"><button id="applyVariant" type="button" class="primary" hidden>이 근무표 적용</button><button id="closeVariant" type="button">닫기</button></div></div><p class="quiet">위에서 체크한 조건으로 선택한 기간의 근무표를 만들어요. 새로 만들면 같은 기간의 기존 결과가 바뀌어요.</p><p id="monthStatus" class="quiet" role="status"></p></section>
 <section class="card" id="result" hidden><h2>주차별 편성 결과</h2><label class="review-week">상세 보기 <select id="resultWeek" aria-label="결과를 볼 주"></select></label><p id="status" role="status"></p><div id="alternativePanel" hidden><button id="findAlternative" type="button">다른 배치 찾기</button><p id="alternativeStatus" class="quiet" role="status"></p><div id="alternativePreview"></div><button id="applyAlternative" type="button" class="primary" hidden>이 배치 적용</button></div><p id="appliedAlternative" class="quiet" role="status"></p><div class="tableWrap" id="out"></div><div id="summary"></div></section>
 <section class="print-panel" id="printPanel">
-<div class="row split"><h2>근무표 미리보기</h2><div class="row"><label class="preview-picker">근무자 선택 <select id="previewPerson"><option value="">전체 근무자</option></select></label><button type="button" class="primary" id="printNow">A4 한 장 인쇄</button><button type="button" id="csv" disabled>엑셀 다운로드</button></div></div>
+<div class="row split"><h2>근무표 미리보기</h2><div class="row"><label class="preview-picker">근무자 선택 <select id="previewPerson"><option value="">전체 근무자</option></select></label><button type="button" class="primary" id="openLargePreview" aria-haspopup="dialog">크게 보기</button><button type="button" id="csv" disabled>엑셀 다운로드</button></div></div>
 <p class="muted">편성하지 않은 주는 ‘미편성’으로 표시됩니다. A4 인쇄에는 미리보기에서 선택한 근무자만 나오며, 엑셀은 전체 근무표로 내려받아요.</p>
 <p id="excelStatus" class="quiet" aria-live="polite"></p>
 <details id="printOptions"><summary>인쇄 범위 설정</summary>
@@ -289,6 +318,7 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
   <p id="annualSummary" class="quiet" aria-live="polite"></p><p id="annualHireInfo" class="quiet"></p>
   <div id="annualCarryGroup" class="annual-carry" hidden><label class="preview-picker"><span id="annualCarryLabel">전년도 잔여 연차 이월</span><select id="annualCarryMode"><option value="off">끄기</option><option value="underOne">1년 미만 직원만</option><option value="all">전체 직원</option></select></label><span id="annualCarryInfo" class="quiet" role="status"></span><p id="annualCarryAmount" class="quiet" hidden></p></div>
   <div id="annualStats" class="annual-stats" aria-live="polite"><div>발생 시간<strong id="annualEarned">—</strong></div><div>사용 시간<strong id="annualUsed">—</strong></div><div>남은 시간<strong id="annualLeft">—</strong></div></div>
+  <div id="annualHolidaySummary" class="annual-holiday-summary" hidden><strong>명절 제외 예상 잔액 <span id="annualHolidayEstimate"></span></strong><span id="annualHolidayNote" class="quiet"></span></div>
 
  </section>
  <div id="annualArchive" hidden>
@@ -344,7 +374,20 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
  </div>
 </section>
 <script type="application/json" id="archiveData">{"dateEntries":[],"invalidDates":[],"summaries":{"잔여 시간":[["정섭",8],["김우섭",33.5],["박성현",-0.5],["방병용",34],["김효겸",null],["조상현",null],["고건",null],["박서준",null]],"주4일제 사용 합계":[["김우섭",9,1,49.5,11,60.5,null],["박성현",13,1,71.5,11,82.5,null],["방병용",8,4,44,44,88,32.0],["김효겸",2,1,11,11,22,null],["조상현",3,1,16.5,11,27.5,null],["고건",2,1,11,11,22,null],["박서준",1,2,5.5,22,27.5,null]],"주5일제 사용 합계":[["정섭",11,0,88,24,112],["재혁",null,1,4,22,26],["우섭",null,1,4,22,26],["성현",1,2,16,22,38],["병용",null,2,8,22,30],["효겸",null,1,4,0,4]]}}</script>
-</main><script>
+</main>
+<dialog id="largeRosterPreview" aria-labelledby="largePreviewTitle">
+ <header class="large-preview-header">
+  <div class="large-preview-title"><h2 id="largePreviewTitle">근무표 크게 보기</h2><button type="button" id="closeLargePreview">닫기</button></div>
+  <div class="large-preview-controls">
+   <div class="large-preview-modes" role="group" aria-label="미리보기 크기">
+    <button type="button" id="largePreviewFit" aria-pressed="true">화면에 맞춤</button>
+    <button type="button" id="largePreviewReadable" aria-pressed="false">글자 크게</button>
+   </div>
+   <button type="button" class="primary" id="printNow">A4 한 장 인쇄</button>
+  </div>
+ </header>
+ <div id="largePreviewScroll" tabindex="0" role="region" aria-label="근무표 미리보기 표"></div>
+</dialog><script>
 "use strict";
 const DAYS=['일','월','화','수','목','금','토'];
 function schedule(people,need,kind,prior={}) {
@@ -430,8 +473,9 @@ function coversMachineShift(team, solo, paired){
  return !!(team&solo)||!!(pool&(pool-1)); // A second distinct set bit means two eligible coworkers.
 }
 const BRANCH_STAFF_LIMIT=16;
+const weekdaySplitRequired=(enabled,offset,d)=>enabled&&!BRANCH_WEEKEND((offset+d)%7);
 const BRANCH_BUSY=d=>[0,1,5,6].includes(d);
-const BRANCH_RULES=Object.freeze({leave:true,weekend:true,busy:true,operator:true,regular:true,lead:true,manager:true,part:true,streak:true,maxStreak:4,managerExempt:false,preference:true,noQuickTurn:true,shiftMix:true});
+const BRANCH_RULES=Object.freeze({leave:true,weekend:true,weekdayBalance:true,busy:true,operator:true,regular:true,lead:true,manager:true,part:true,streak:true,maxStreak:4,managerExempt:false,preference:true,noQuickTurn:true,shiftMix:true});
 function matchesShiftPreference(pref,week,before,after){
  const at=d=>d<0?(before?before.includes(d+7):null):d>6?(after?after.includes(d-7):null):!!(week&(1<<d));
  if(pref==='off3'||pref==='work3'){
@@ -486,6 +530,7 @@ function mixWeeklyShifts(rows,staff,options={}){
   for(let am=available;am;am=(am-1)&available){
    const pm=team^am;
    if((am&forced)!==forced||(am&locked.open)!==locked.open||(pm&locked.close)!==locked.close||!cover(am,so,po)||!cover(pm,sc,pc2))continue;
+   if(weekdaySplitRequired(options.weekdayBalance,options.dayOffset??0,d)&&Math.abs(pc(am)-pc(pm))>1)continue;
    candidates.push({am,pm,cost:2*Math.abs(pc(am)-pc(pm))+Number(am!==initial)});
   }
   return candidates.sort((a,b)=>a.cost-b.cost);
@@ -544,28 +589,28 @@ function weeklyDaysFor(p){return p?.manager?4:([4,5].includes(p?.weeklyDays)?p.w
 function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,searchScale=1,prefCycle=null,dayOffset=0,variantSeed=0){
  const weekday=d=>(d+dayOffset)%7, dayName=d=>DAYS[weekday(d)];
  const rules={...BRANCH_RULES,...settings};
- const mgr=staff.findIndex(p=>p.manager),lead=staff.findIndex(p=>p.lead);
- if((rules.manager&&mgr<0)||(rules.lead&&lead<0)||(mgr>=0&&mgr===lead)||staff.filter(p=>p.manager).length>1||staff.filter(p=>p.lead).length>1)return {error:'활성화된 조건에 맞게 부장·책임을 각각 최대 1명 지정해 주세요.'};
  if(staff.length>BRANCH_STAFF_LIMIT)return {error:'한 번에 편성할 수 있는 직원은 최대 '+BRANCH_STAFF_LIMIT+'명이에요.'};
- const days=rules.manager?BRANCH_MANAGER_DAYS.map(d=>(d+7-dayOffset)%7):[], quota=staff.map((p,i)=>i===lead?(rules.lead?weeklyDaysFor(p):null):i===mgr&&rules.manager?4:rules.regular?weeklyDaysFor(p):null), mb=mgr>=0?1<<mgr:0;
+ const managers=staff.reduce((mask,p,i)=>p.manager?mask|(1<<i):mask,0);
+ const days=rules.manager&&managers?BRANCH_MANAGER_DAYS.map(d=>(d+7-dayOffset)%7):[];
+ const quota=staff.map(p=>p.manager&&rules.manager?4:!p.manager&&p.lead?(rules.lead?weeklyDaysFor(p):null):rules.regular?weeklyDaysFor(p):null);
  const maxStreak=[3,4,5].includes(rules.maxStreak)?rules.maxStreak:4;
- if(rules.streak&&maxStreak===3&&rules.manager&&!rules.managerExempt)return {error:'부장 화~금 고정 근무와 최대 3일 연속 조건이 충돌해요. 부장님을 예외로 두거나 화~금 고정을 끄세요.'};
+ if(rules.streak&&maxStreak===3&&days.length&&!rules.managerExempt)return {error:'부장 화~금 고정 근무와 최대 3일 연속 조건이 충돌해요. 부장님을 예외로 두거나 화~금 고정을 끄세요.'};
  const enforceWeekend=d=>rules.weekend&&BRANCH_WEEKEND(weekday(d));
  const cover=(team,solo,pair)=>rules.operator?coversMachineShift(team,solo,pair):!!team;
- for(const d of days)if(rules.leave&&staff[mgr].off[d])return {error:'부장님의 '+dayName(d)+'요일 필수 휴무가 고정 오픈과 겹쳐요.'};
+ for(const d of days)for(const p of staff)if(p.manager&&rules.leave&&p.off[d])return {error:p.name+'님의 '+dayName(d)+'요일 필수 휴무가 고정 오픈과 겹쳐요.'};
  const locked=DAYS.map((_,d)=>requiredShiftMasks(staff,d));
- for(let d=0;d<7;d++)for(const [i,p] of staff.entries()){
+ for(let d=0;d<7;d++)for(const p of staff){
   const role=p.forcedShifts?.[d];
   if(role!=='open'&&role!=='close')continue;
   const title=dayName(d)+'요일 '+p.name+'님 필수 '+(role==='open'?'오픈':'마감');
   if(rules.leave&&p.off[d])return {error:title+'이 필수 휴무와 겹쳐요.'};
-  if(!p.roles.includes(role)||(i===mgr&&(role==='close'||(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d))))))return {error:title+'을 가능 근무 조건과 함께 배치할 수 없어요.'};
+  if(!p.roles.includes(role)||(p.manager&&(role==='close'||(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d))))))return {error:title+'을 가능 근무 조건과 함께 배치할 수 없어요.'};
  }
  const masks=DAYS.map((_,d)=>{
    let o=0,c=0,to=0,tc=0,po=0,pc=0;staff.forEach((p,i)=>{
-    if((rules.leave&&p.off[d])||(i===mgr&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return;
+    if((rules.leave&&p.off[d])||(p.manager&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return;
     const b=1<<i,lock=p.forcedShifts?.[d];if(p.roles.includes('open')&&lock!=='close'){o|=b;if(qualifiedMachineOperator(p,'open'))to|=b;else if(pairedMachineOperator(p,'open'))po|=b;}
-    if(i!==mgr&&p.roles.includes('close')&&lock!=='open'){c|=b;if(qualifiedMachineOperator(p,'close'))tc|=b;else if(pairedMachineOperator(p,'close'))pc|=b;}
+    if(!p.manager&&p.roles.includes('close')&&lock!=='open'){c|=b;if(qualifiedMachineOperator(p,'close'))tc|=b;else if(pairedMachineOperator(p,'close'))pc|=b;}
    });return {o,c,to,tc,po,pc,any:o|c};
  });
  const pc=new Uint8Array(1<<staff.length);
@@ -599,7 +644,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   const nextNeeded=(prefCycle?.nextForced?.[p.id]??[]).reduce((mask,role,d)=>role?mask|(1<<d):mask,0);
   const needed=locked.reduce((mask,m,d)=>mask|(((m.open|m.close)&(1<<i))?1<<d:0),0);
   const current=patternsFor(available,quota[i]).filter(w=>(w&needed)===needed);
-  const check=rules.streak&&!(i===mgr&&rules.managerExempt);
+  const check=rules.streak&&!(p.manager&&rules.managerExempt);
   if(!check)return current;
   const before=(prior[p.id]??[]).filter(d=>d>=2&&d<=6).reduce((bits,d)=>bits|(1<<(d-2)),0);
   const after=(following[p.id]??[]).filter(d=>d>=0&&d<=4).reduce((bits,d)=>bits|(1<<(d+12)),0);
@@ -607,8 +652,8 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   let possibleNext=null;
   if(nextOff){
    const nextAvailability=DAYS.reduce((bits,_,d)=>{
-    if((rules.leave&&nextOff[p.id]?.[d])||(i===mgr&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
-    if(!p.roles.includes('open')&&(i===mgr||!p.roles.includes('close')))return bits;
+    if((rules.leave&&nextOff[p.id]?.[d])||(p.manager&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
+    if(!p.roles.includes('open')&&(p.manager||!p.roles.includes('close')))return bits;
     return bits|(1<<d);
    },0);
    possibleNext=patternsFor(nextAvailability,quota[i]).filter(w=>(w&nextNeeded)===nextNeeded&&!tooLong(w,127));
@@ -624,7 +669,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   if(pref!=='off2x3')return list.filter(w=>matchesShiftPreference(pref,w,hasPrior?(prior[p.id]??[]):null,hasFollowing?(following[p.id]??[]):null));
   const workedMask=days=>days.reduce((bits,d)=>bits|(1<<d),0);
   const atStart=prefCycle?.first!==false;
-  const useStreak=rules.streak&&!(i===mgr&&rules.managerExempt);
+  const useStreak=rules.streak&&!(p.manager&&rules.managerExempt);
   if(!atStart&&!hasPrior)return list.filter(w=>countTwoDayLeaveBlocks(w,7)>0);
   let paired;
   if(!atStart)paired=[workedMask(prior[p.id]??[])];
@@ -632,8 +677,8 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   else{
    const off=prefCycle?.nextOff?.[p.id];
    const availability=DAYS.reduce((bits,_,d)=>{
-    if((rules.leave&&off?.[d])||(i===mgr&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
-    if(!p.roles.includes('open')&&(i===mgr||!p.roles.includes('close')))return bits;
+    if((rules.leave&&off?.[d])||(p.manager&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
+    if(!p.roles.includes('open')&&(p.manager||!p.roles.includes('close')))return bits;
     return bits|(1<<d);
    },0);
    paired=patternsFor(availability,quota[i]);
@@ -660,7 +705,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
  const targetEven=rules.weekend?(total-16)/5:total/7;
  const goal=d=>enforceWeekend(d)?8:rules.busy?(BRANCH_WEEKEND(weekday(d))?8:BRANCH_BUSY(weekday(d))?targetBusy:targetMid):Math.max(2,targetEven);
  const choices=DAYS.map((_,d)=>{
-  const {o,c,to,tc,po,pc:pairedClose,any}=masks[d], forced=(days.includes(d)?mb:0)|locked[d].open, required=forced|locked[d].close, rows=[], target=goal(d);
+  const {o,c,to,tc,po,pc:pairedClose,any}=masks[d], forced=(days.includes(d)?managers:0)|locked[d].open, required=forced|locked[d].close, rows=[], target=goal(d);
   for(let set=any;set;set=(set-1)&any){
    const n=pc[set];if(n<2||(enforceWeekend(d)&&(n<7||n>8))||((set&required)!==required))continue;
    const avail=o&set,must=(set&~c)|forced;
@@ -670,6 +715,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
     if((op&must)!==must||!cover(op,to,po))continue;
     const cl=set^op;if(!cover(cl,tc,pairedClose))continue;
     const balance=Math.abs(pc[op]-pc[cl]);
+    if(weekdaySplitRequired(rules.weekdayBalance,dayOffset,d)&&balance>1)continue;
     if(balance<dist){dist=balance;pair=[op,cl];if(balance===n%2)break;}
    }
    if(pair){
@@ -685,7 +731,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
    }
   }return rows.sort((a,b)=>a.rank-b.rank);
  });
- for(let d=0;d<7;d++)if(!choices[d].length)return {error:dayName(d)+'요일의 필수 인원과 오픈·마감 조건을 함께 맞출 수 없어요.'};
+ for(let d=0;d<7;d++)if(!choices[d].length)return {error:dayName(d)+'요일의 필수 인원과 오픈·마감 조건'+(weekdaySplitRequired(rules.weekdayBalance,dayOffset,d)?' (직원 인원 차이 최대 1명)':'')+'을 함께 맞출 수 없어요.'};
  let mixChecks=0,anyBalancedFallback=null;
  function search(options,maxTries,maxMiss=null){
   if(options.some(x=>!x.length))return {};
@@ -702,7 +748,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
     if(!left.every((n,i)=>quota[i]==null||!n))return false;
     if(!rules.shiftMix)return true;
     if(++mixChecks>32){stop=true;return false;}
-    const proposal=mixWeeklyShifts(out,staff,{operator:rules.operator,firstOnly:true,exactBudget:6000,relaxBudget:12000});
+    const proposal=mixWeeklyShifts(out,staff,{operator:rules.operator,weekdayBalance:rules.weekdayBalance,dayOffset,firstOnly:true,exactBudget:6000,relaxBudget:12000});
     if(!proposal)return false;
     if(!proposal.uneven){bestMix=proposal;return true;}
     if(!anyBalancedFallback||proposal.uneven<anyBalancedFallback.uneven)anyBalancedFallback=proposal;
@@ -741,10 +787,10 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
  if(!found.days)found=search(nearRows,120000*searchScale);
  if(!found.days)found=search(choices,650000*searchScale);
  if(!found.days&&anyBalancedFallback)found={days:anyBalancedFallback.days};
- return found.days?{days:found.days,roles:['open','close']}:{error:found.stop?'계산 한도에 도달했어요. 필수 휴무, 조작 가능자, 오픈·마감 균형 조건을 확인해 주세요.':'체크된 편성 조건을 모두 만족하는 배정을 찾지 못했어요. 필수 휴무, 주간 근무일수, 연속 근무 제한을 확인해 주세요.'};
+ return found.days?{days:found.days,roles:['open','close']}:{error:found.stop?'계산 한도에 도달했어요. 필수 휴무, 조작 가능자, 오픈·마감 균형 조건을 확인해 주세요.':'체크된 편성 조건을 모두 만족하는 배정을 찾지 못했어요. 필수 휴무, 주간 근무일수, 연속 근무 제한'+(rules.weekdayBalance?', 평일 오픈·마감 인원 균형':'')+'을 확인해 주세요.'};
 }
 // Optimize all contiguous days together for the chosen daily rosters.
-function minimizeQuickTurns(rows,staff,before=[],after=[],operator=true,locks=null){
+function minimizeQuickTurns(rows,staff,before=[],after=[],operator=true,locks=null,options={}){
  if(!rows.length||!staff.length||staff.length>BRANCH_STAFF_LIMIT)return rows;
  const length=1<<staff.length, byId=new Map(staff.map((p,i)=>[p.id,1<<i]));
  const mask=ids=>ids.reduce((b,id)=>b|(byId.get(id)??0),0);
@@ -773,6 +819,7 @@ function minimizeQuickTurns(rows,staff,before=[],after=[],operator=true,locks=nu
   }
   for(let o=avail;o;o=(o-1)&avail){
    const c=team^o;if((o&forced)!==forced||(o&locked.open)!==locked.open||(c&locked.close)!==locked.close||!cover(o,soloO,pairO)||!cover(c,soloC,pairC))continue;
+   if(weekdaySplitRequired(options.weekdayBalance,options.dayOffset??0,d)&&Math.abs(count[o]-count[c])>1)continue;
    const incoming=last?costs[o]:count[mask(before)&o]*weight;
    trace.push({o,c,from:last?from[o]:-1,cost:incoming+2*Math.abs(count[o]-count[c])+Number(o!==old)});
   }
@@ -1494,11 +1541,12 @@ function packXlsx(files){
  const ruleLabels=[
   ['leave','필수 휴무 우선','등록한 날짜에는 배치하지 않아요.'],
   ['weekend','토·일 각각 직원 7~8명','고정 알바 인원은 별도예요.'],
+  ['weekdayBalance','평일 직원 오픈·마감 반반','월~금 직원만 계산해 짝수는 반반, 홀수는 최대 1명 차이로 편성해요.'],
   ['busy','일·월·금·토 우선 배치','가능한 범위에서 이 요일에 더 배치해요.'],
   ['operator','오픈·마감 기계 조작 조건','각 교대에 1순위 1명 또는 2순위 2명이 필요해요.'],
   ['regular','일반 직원 주간 근무일수','직원 관리에 저장한 주 4일제·주 5일제를 적용해요.'],
-  ['lead','책임 주간 근무일수','직원 관리에 저장한 근무일수를 적용하고 오픈·마감 모두 배치할 수 있어요.'],
-  ['manager','부장 화~금 오픈 고정','고정을 풀면 평일 오픈으로만 편성해요.'],
+  ['lead','책임 주간 근무일수','지정된 책임에게 저장한 근무일수를 적용하며, 오픈·마감 모두 배치할 수 있어요.'],
+  ['manager','부장 화~금 오픈 고정','지정된 부장에게만 적용해요. 고정을 풀면 평일 오픈으로만 편성해요.'],
   ['part','고정 알바 배치','등록된 오픈·평일 마감·주말 마감 일정대로 배치해요. 끄면 고정 알바 배정을 하지 않아요.'],
   ['streak','연속 근무 제한','주·월 경계에서도 이어서 계산해요. 고정 알바는 제외예요.'],
   ['preference','직원별 휴무·근무 선호 반영','숙련도 옆에서 고른 패턴을 가능한 범위에서 우선해요.'],
@@ -1531,14 +1579,12 @@ function packXlsx(files){
     const exemption=el('label'), box=el('input');box.type='checkbox';box.checked=!!r.managerExempt;box.disabled=!r.streak;
     box.id='condition-managerExempt';box.onchange=()=>change('managerExempt',box.checked);
     exemption.append(box,el('span','부장님 예외'));tools.append(maxLabel,exemption);card.append(tools);
-    if(r.streak&&r.maxStreak===3&&r.manager&&!r.managerExempt)card.append(el('p','부장 화~금 고정과 충돌해요. 부장님을 예외로 두거나 화~금 고정을 해제하세요.','summary-error'));
+    if(r.streak&&r.maxStreak===3&&r.manager&&!r.managerExempt&&activeRoster().some(p=>p.manager))card.append(el('p','부장 화~금 고정과 충돌해요. 부장님을 예외로 두거나 화~금 고정을 해제하세요.','summary-error'));
    }
    list.append(card);
   }
  }
  function rosterError(){
-  const r=monthRules(), m=activePeople().filter(p=>p.kind==='staff'&&p.manager).length, l=activePeople().filter(p=>p.kind==='staff'&&p.lead).length;
-  if((r.manager&&m!==1)||(r.lead&&l!==1)||m>1||l>1)return '켜진 조건에 맞게 부장·책임을 각각 1명씩 확인해 주세요.';
   if(activeRoster().length>BRANCH_STAFF_LIMIT)return '한 번에 편성할 수 있는 직원은 최대 '+BRANCH_STAFF_LIMIT+'명이에요.';
   return null;
  }
@@ -1632,7 +1678,7 @@ function packXlsx(files){
     for(const [i,[,result]] of block.entries()){
      const before=i?block[i-1][1].staff.days[6][1]:prev;
      const after=i+1<block.length?block[i+1][1].staff.days[0][0]:next;
-     const best=mixWeeklyShifts(result.staff.days,result.roster.filter(p=>p.kind==='staff'),{before,after,operator:monthRules().operator,quick:true});
+     const best=mixWeeklyShifts(result.staff.days,result.roster.filter(p=>p.kind==='staff'),{before,after,operator:monthRules().operator,weekdayBalance:monthRules().weekdayBalance,dayOffset:weekday(block[i][0],0),quick:true});
      if(best)result.staff.days=best.days;
     }
    }else{
@@ -1640,7 +1686,7 @@ function packXlsx(files){
      open:result.roster.filter(p=>p.forcedShifts?.[d]==='open').map(p=>p.id),
      close:result.roster.filter(p=>p.forcedShifts?.[d]==='close').map(p=>p.id)
     })));
-    const best=minimizeQuickTurns(rows,staff,prev,next,monthRules().operator,locks);
+    const best=minimizeQuickTurns(rows,staff,prev,next,monthRules().operator,locks,{weekdayBalance:monthRules().weekdayBalance,dayOffset:weekday(first,0)});
     block.forEach(([,result],i)=>{result.staff.days=best.slice(i*7,(i+1)*7);});
    }
    block=[];
@@ -1668,7 +1714,7 @@ function packXlsx(files){
    return [r?.staff.error,r?.part.error].filter(Boolean).map(e=>start+' 주: '+e);
   });
   const current=JSON.stringify(monthRules());
-  const changed=done.some(d=>JSON.stringify({...BRANCH_RULES,...holder.weeks[d].result.rules})!==current);
+  const changed=done.some(d=>JSON.stringify({...BRANCH_RULES,weekdayBalance:false,...holder.weeks[d].result.rules})!==current);
   const status=$('monthStatus');status.replaceChildren(el('span',all.length+'주 중 '+done.length+'주 편성'+(errors.length?' · 아래 주를 확인하세요.':'')));
   if(changed)status.append(el('p','기존 표는 이전 편성 조건으로 만든 결과예요. 새 조건으로 바꾸려면 근무표 만들기를 누르세요.','quiet'));
   if(done.length)status.append(el('p','현재 표의 마감 → 다음 날 오픈: '+quickTurnCount(all)+'건','quiet'));
@@ -1890,11 +1936,11 @@ function packXlsx(files){
   labels.forEach((title,r)=>{const tr=el('tr');const head=el('th',title);head.scope='row';tr.append(head);
    data.forEach((line,d)=>{const td=el('td',null,isWeekend(weekday(holder.active,d))?'weekend':'');if(!line[r])td.textContent='미편성';else if(!line[r].length)td.textContent='—';else line[r].forEach((x,i)=>{
     if(i)td.append(document.createTextNode(' / '));
-    td.append(colorRole(el('span',x.t+(x.q&&(r===0||r===2)?' ✓':x.q?' (필수)':''),'role-name'),x.displayRole));
+    td.append(el('span',x.t+(x.q&&(r===4||r===5)?' (필수)':''),'weekly-result-token'));
    });tr.append(td);});
    b.append(tr);
   });t.append(b);out.append(t);
-  const stats=$('summary');stats.replaceChildren(el('p','✓ 오픈·마감 단독 조작 가능 · (필수) 요청 휴무','quiet'));printView();
+  const stats=$('summary');stats.replaceChildren(el('p','(필수) 요청 휴무','quiet'));printView();
  }
  function exportableWeeks(){
   return monthWeeks().filter(start=>{
@@ -1916,13 +1962,14 @@ function packXlsx(files){
   const range=rollingStart(),bytes=rosterXlsx(month,dates,labels,range?range+' ~ '+datePlus(range,34):null),url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=el('a');a.href=url;a.download='오토스테이_천안아산점_'+(range||month)+(partial?'_부분편성':'')+'_근무표.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
  };
 
- function fillPrintCell(td,list,kind,circleLeaveName=false){
+ function fillPrintCell(td,list,kind,allPeople=false){
   for(let i=0;i<list.length;i++){
-   const {t,q,displayRole}=list[i];if(i)td.append(document.createTextNode(' / '));
-   const name=el('span',t+(q&&kind==='job'?' ✓':''),
-    q?(kind==='job'?'qualified':kind==='off'?'mandatory'+(circleLeaveName?' requested-name-ring':''):''):'');
-   if(q&&kind==='off'&&circleLeaveName)name.setAttribute('aria-label',t+' 요청한 필수 휴무');
-   if(displayRole){name.classList.add('role-name');colorRole(name,displayRole);}
+   const {t,q,displayRole,id}=list[i];if(i)td.append(document.createTextNode(' / '));
+   const name=el('span',t,q&&kind==='off'?'mandatory'+(allPeople?' requested-name-ring':''):'');
+   if(q&&kind==='off'&&allPeople)name.setAttribute('aria-label',t+' 요청한 필수 휴무');
+   if(id)name.classList.add('preview-worker-name');
+   if(allPeople&&id)name.classList.add('all-preview-name');
+   else if(displayRole){name.classList.add('role-name');colorRole(name,displayRole);}
    td.append(name);
   }
   if(list.map(x=>x.t).join(' / ').length>32)td.dataset.dense='true';
@@ -1959,7 +2006,7 @@ function packXlsx(files){
    const stamp=rollingStart()?'5주':holder.month.replace('-','.');
    root.append(el('div','AUTOSTAY 천안아산점 · '+stamp+' 근무표'+(person?' · '+person.name:''),'print-name'));
    const details=el('div',null,'print-caption');
-   details.append(el('span',printStart+' ~ '+end),el('span',person?'✓ 단독 조작 가능 · 빨간 동그라미는 요청한 필수 휴무':'✓ 단독 조작 가능 · 빨간 동그라미는 요청한 필수 휴무'));root.append(details);
+   details.append(el('span',printStart+' ~ '+end),el('span','빨간 동그라미는 요청한 필수 휴무'));root.append(details);
    for(let w=0;w<span;w++){
     const start=datePlus(printStart,w*7),data=weekData(start),res=data?.result;
     const table=el('table',null,'print-table'),cols=el('colgroup'),body=el('tbody');
@@ -1991,7 +2038,7 @@ function packXlsx(files){
        if(j===0||j===2){
         const cut=Math.ceil(list.length/2);
         for(const group of [list.slice(0,cut),list.slice(cut)]){
-         const td=el('td');fillPrintCell(td,group,'job');tr.append(td);
+         const td=el('td');fillPrintCell(td,group,'job',!person);tr.append(td);
         }
        }else{
         const td=el('td');td.colSpan=2;fillPrintCell(td,list,j===4||j===5?'off':'',!person);tr.append(td);
@@ -2050,7 +2097,38 @@ function packXlsx(files){
     if(h>0)sheet.style.setProperty('--print-fit', String(Math.min(1, available/h)));
    }catch{sheet.style.removeProperty('--print-fit');}finally{frame.remove();}
  }
- $('printNow').onclick=()=>{fitPrintPage();window.print();};
+ const largePreview=$('largeRosterPreview'),largeScroll=$('largePreviewScroll');
+ let largeFit=true;
+ function resizeLargePreview(){
+  if(!largePreview.open||!largeScroll.firstElementChild)return;
+  const style=getComputedStyle(largeScroll);
+  const available=Math.max(1,largeScroll.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0));
+  const sheet=largeScroll.firstElementChild, width=Math.max(largeFit?920:1120,available);
+  sheet.style.width=width+'px';
+  sheet.style.zoom=String(largeFit?Math.min(1,available/width):1);
+ }
+ function setLargePreviewFit(fit){
+  largeFit=fit;
+  $('largePreviewFit').setAttribute('aria-pressed',String(fit));
+  $('largePreviewReadable').setAttribute('aria-pressed',String(!fit));
+  largeScroll.scrollLeft=0;resizeLargePreview();
+ }
+ $('openLargePreview').onclick=()=>{
+  if(largePreview.open)return;
+  const sheet=$('printSheet').cloneNode(true);sheet.removeAttribute('id');sheet.style.removeProperty('--print-fit');
+  largeScroll.replaceChildren(sheet);largePreview.showModal();
+  largeScroll.scrollTop=0;setLargePreviewFit(true);
+ };
+ $('closeLargePreview').onclick=()=>largePreview.close();
+ $('largePreviewFit').onclick=()=>setLargePreviewFit(true);
+ $('largePreviewReadable').onclick=()=>setLargePreviewFit(false);
+ largePreview.addEventListener('close',()=>{if(!largePreview.open)largeScroll.replaceChildren();});
+ if(typeof ResizeObserver==='function')new ResizeObserver(resizeLargePreview).observe(largeScroll);
+ window.addEventListener('resize',resizeLargePreview);
+ $('printNow').onclick=()=>{
+  // Print the original sheet (same selected person and date range), not the screen-scaled copy.
+  largePreview.close();fitPrintPage();window.print();
+ };
  window.addEventListener('beforeprint',fitPrintPage);
  setMonth(holder.month,{keepStart:true});toggleKind();
 
@@ -2574,6 +2652,16 @@ function packXlsx(files){
    if(manual)clearManual('oldAnnual');$('oldAnnualStatus').textContent='이 브라우저에 추가 기록을 저장했어요.';legacyView();
   }
  };
+ function holidayForecast(person,year,rows){
+  if(year<yearMin||!clean(person.hire)||anniversary(person.hire,12)>bounds(year).first)return null;
+  const dayHours=weeklyDaysFor(person)===5?8:11;
+  let remainingAdjustment=0;
+  for(const type of Object.keys(holidayRecordLabels)){
+   const alreadyDebited=rows.filter(row=>row.type===type).reduce((sum,row)=>sum+Math.max(0,-row.amount),0);
+   remainingAdjustment+=Math.max(0,dayHours-alreadyDebited);
+  }
+  return {amount:dayHours*2,remainingAdjustment,left:rows.reduce((sum,row)=>sum+row.amount,0)-remainingAdjustment};
+ }
  function drawAnnualRoster(staff,until){
   const grid=$('annualRosterNeon'),selected=$('annualPerson').value;
   grid.replaceChildren();
@@ -2581,11 +2669,13 @@ function packXlsx(files){
   for(const p of staff){
    const button=document.createElement('button');button.type='button';button.className='annual-sign'+(p.kind==='part'?' is-part':'');
    const known=clean(p.hire);
-   const member={...p,uses:uses.get(p.id)??[]},carry=carriedIn(member,viewYear());
-   const remaining=known||carry>0?ledger(member,until).reduce((n,x)=>n+x.amount,0):null;
+   const member={...p,uses:uses.get(p.id)??[]},carry=carriedIn(member,viewYear()),rows=known||carry>0?ledger(member,until):[];
+   const remaining=known||carry>0?rows.reduce((n,x)=>n+x.amount,0):null,holiday=holidayForecast(member,viewYear(),rows);
    if(p.displayRole)button.dataset.roleColor=p.displayRole;
    appendSignContent(button,p.name,remaining,'입사일 미등록',p.kind==='staff'&&weeklyDaysFor(p)===5?8:11);
-   button.setAttribute('aria-label',p.name+(remaining==null?' · 입사일 미등록':' · 잔여 연차 '+remaining+'시간'));
+   const estimate=holiday?'명절 제외 예상 '+legacyAmount(holiday.left)+'시간':'';
+   if(estimate){const tag=document.createElement('span');tag.className='annual-holiday-forecast';tag.textContent=estimate;button.append(tag);}
+   button.setAttribute('aria-label',p.name+(remaining==null?' · 입사일 미등록':' · 잔여 연차 '+remaining+'시간')+(estimate?' · '+estimate:''));
    button.setAttribute('aria-pressed',String(p.id===selected));
    button.dataset.annualPerson=p.id;
    button.onclick=()=>{
@@ -2600,6 +2690,7 @@ function packXlsx(files){
   const history=$('annualYear').value==='2026';
   $('archiveImportTop').hidden=!history;
   $('annualCarryGroup').hidden=history;
+  $('annualHolidaySummary').hidden=true;
   if(!history){
    const y=viewYear(),mode=carryMode(y);
    $('annualCarryMode').value=mode;
@@ -2624,6 +2715,13 @@ function packXlsx(files){
   $('annualHireInfo').textContent=known?'입사일: '+p.hire:'직원 관리에서 입사일을 등록하면 연차 시간이 계산돼요.';
   $('annualUseDate').max=until;if(!$('annualUseDate').value||$('annualUseDate').value<bounds(year).first||$('annualUseDate').value>until)$('annualUseDate').value=until;
   const rows=ledger(p,until),total=rows.reduce((n,x)=>n+Math.max(0,x.amount),0),used=rows.reduce((n,x)=>n+Math.max(0,-x.amount),0);
+  const holiday=holidayForecast(p,year,rows);
+  if(holiday){
+   const hint=$('annualHolidaySummary');
+   hint.hidden=false;
+   $('annualHolidayEstimate').textContent=legacyAmount(holiday.left)+'시간';
+   $('annualHolidayNote').textContent='설날·추석 당일 총 '+holiday.amount+'시간을 뺀 가정'+(holiday.remainingAdjustment<holiday.amount?' · 이미 등록한 차감은 중복 제외':'')+' · 실제 잔액에는 반영하지 않음';
+  }
   const counts=Object.fromEntries(['full','half'].map(t=>[t,rows.filter(x=>x.type===t).length]));
   $('annualBreakdown').textContent='연차 '+counts.full+'회 · 반차 '+counts.half+'회';
   const carry=rows.find(x=>x.type==='carry')?.amount??0, showBalance=known||carry>0;

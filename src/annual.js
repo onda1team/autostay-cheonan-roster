@@ -516,6 +516,16 @@
    if(manual)clearManual('oldAnnual');$('oldAnnualStatus').textContent='이 브라우저에 추가 기록을 저장했어요.';legacyView();
   }
  };
+ function holidayForecast(person,year,rows){
+  if(year<yearMin||!clean(person.hire)||anniversary(person.hire,12)>bounds(year).first)return null;
+  const dayHours=weeklyDaysFor(person)===5?8:11;
+  let remainingAdjustment=0;
+  for(const type of Object.keys(holidayRecordLabels)){
+   const alreadyDebited=rows.filter(row=>row.type===type).reduce((sum,row)=>sum+Math.max(0,-row.amount),0);
+   remainingAdjustment+=Math.max(0,dayHours-alreadyDebited);
+  }
+  return {amount:dayHours*2,remainingAdjustment,left:rows.reduce((sum,row)=>sum+row.amount,0)-remainingAdjustment};
+ }
  function drawAnnualRoster(staff,until){
   const grid=$('annualRosterNeon'),selected=$('annualPerson').value;
   grid.replaceChildren();
@@ -523,11 +533,13 @@
   for(const p of staff){
    const button=document.createElement('button');button.type='button';button.className='annual-sign'+(p.kind==='part'?' is-part':'');
    const known=clean(p.hire);
-   const member={...p,uses:uses.get(p.id)??[]},carry=carriedIn(member,viewYear());
-   const remaining=known||carry>0?ledger(member,until).reduce((n,x)=>n+x.amount,0):null;
+   const member={...p,uses:uses.get(p.id)??[]},carry=carriedIn(member,viewYear()),rows=known||carry>0?ledger(member,until):[];
+   const remaining=known||carry>0?rows.reduce((n,x)=>n+x.amount,0):null,holiday=holidayForecast(member,viewYear(),rows);
    if(p.displayRole)button.dataset.roleColor=p.displayRole;
    appendSignContent(button,p.name,remaining,'입사일 미등록',p.kind==='staff'&&weeklyDaysFor(p)===5?8:11);
-   button.setAttribute('aria-label',p.name+(remaining==null?' · 입사일 미등록':' · 잔여 연차 '+remaining+'시간'));
+   const estimate=holiday?'명절 제외 예상 '+legacyAmount(holiday.left)+'시간':'';
+   if(estimate){const tag=document.createElement('span');tag.className='annual-holiday-forecast';tag.textContent=estimate;button.append(tag);}
+   button.setAttribute('aria-label',p.name+(remaining==null?' · 입사일 미등록':' · 잔여 연차 '+remaining+'시간')+(estimate?' · '+estimate:''));
    button.setAttribute('aria-pressed',String(p.id===selected));
    button.dataset.annualPerson=p.id;
    button.onclick=()=>{
@@ -542,6 +554,7 @@
   const history=$('annualYear').value==='2026';
   $('archiveImportTop').hidden=!history;
   $('annualCarryGroup').hidden=history;
+  $('annualHolidaySummary').hidden=true;
   if(!history){
    const y=viewYear(),mode=carryMode(y);
    $('annualCarryMode').value=mode;
@@ -566,6 +579,13 @@
   $('annualHireInfo').textContent=known?'입사일: '+p.hire:'직원 관리에서 입사일을 등록하면 연차 시간이 계산돼요.';
   $('annualUseDate').max=until;if(!$('annualUseDate').value||$('annualUseDate').value<bounds(year).first||$('annualUseDate').value>until)$('annualUseDate').value=until;
   const rows=ledger(p,until),total=rows.reduce((n,x)=>n+Math.max(0,x.amount),0),used=rows.reduce((n,x)=>n+Math.max(0,-x.amount),0);
+  const holiday=holidayForecast(p,year,rows);
+  if(holiday){
+   const hint=$('annualHolidaySummary');
+   hint.hidden=false;
+   $('annualHolidayEstimate').textContent=legacyAmount(holiday.left)+'시간';
+   $('annualHolidayNote').textContent='설날·추석 당일 총 '+holiday.amount+'시간을 뺀 가정'+(holiday.remainingAdjustment<holiday.amount?' · 이미 등록한 차감은 중복 제외':'')+' · 실제 잔액에는 반영하지 않음';
+  }
   const counts=Object.fromEntries(['full','half'].map(t=>[t,rows.filter(x=>x.type===t).length]));
   $('annualBreakdown').textContent='연차 '+counts.full+'회 · 반차 '+counts.half+'회';
   const carry=rows.find(x=>x.type==='carry')?.amount??0, showBalance=known||carry>0;

@@ -84,8 +84,9 @@ function coversMachineShift(team, solo, paired){
  return !!(team&solo)||!!(pool&(pool-1)); // A second distinct set bit means two eligible coworkers.
 }
 const BRANCH_STAFF_LIMIT=16;
+const weekdaySplitRequired=(enabled,offset,d)=>enabled&&!BRANCH_WEEKEND((offset+d)%7);
 const BRANCH_BUSY=d=>[0,1,5,6].includes(d);
-const BRANCH_RULES=Object.freeze({leave:true,weekend:true,busy:true,operator:true,regular:true,lead:true,manager:true,part:true,streak:true,maxStreak:4,managerExempt:false,preference:true,noQuickTurn:true,shiftMix:true});
+const BRANCH_RULES=Object.freeze({leave:true,weekend:true,weekdayBalance:true,busy:true,operator:true,regular:true,lead:true,manager:true,part:true,streak:true,maxStreak:4,managerExempt:false,preference:true,noQuickTurn:true,shiftMix:true});
 function matchesShiftPreference(pref,week,before,after){
  const at=d=>d<0?(before?before.includes(d+7):null):d>6?(after?after.includes(d-7):null):!!(week&(1<<d));
  if(pref==='off3'||pref==='work3'){
@@ -140,6 +141,7 @@ function mixWeeklyShifts(rows,staff,options={}){
   for(let am=available;am;am=(am-1)&available){
    const pm=team^am;
    if((am&forced)!==forced||(am&locked.open)!==locked.open||(pm&locked.close)!==locked.close||!cover(am,so,po)||!cover(pm,sc,pc2))continue;
+   if(weekdaySplitRequired(options.weekdayBalance,options.dayOffset??0,d)&&Math.abs(pc(am)-pc(pm))>1)continue;
    candidates.push({am,pm,cost:2*Math.abs(pc(am)-pc(pm))+Number(am!==initial)});
   }
   return candidates.sort((a,b)=>a.cost-b.cost);
@@ -198,28 +200,28 @@ function weeklyDaysFor(p){return p?.manager?4:([4,5].includes(p?.weeklyDays)?p.w
 function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,searchScale=1,prefCycle=null,dayOffset=0,variantSeed=0){
  const weekday=d=>(d+dayOffset)%7, dayName=d=>DAYS[weekday(d)];
  const rules={...BRANCH_RULES,...settings};
- const mgr=staff.findIndex(p=>p.manager),lead=staff.findIndex(p=>p.lead);
- if((rules.manager&&mgr<0)||(rules.lead&&lead<0)||(mgr>=0&&mgr===lead)||staff.filter(p=>p.manager).length>1||staff.filter(p=>p.lead).length>1)return {error:'활성화된 조건에 맞게 부장·책임을 각각 최대 1명 지정해 주세요.'};
  if(staff.length>BRANCH_STAFF_LIMIT)return {error:'한 번에 편성할 수 있는 직원은 최대 '+BRANCH_STAFF_LIMIT+'명이에요.'};
- const days=rules.manager?BRANCH_MANAGER_DAYS.map(d=>(d+7-dayOffset)%7):[], quota=staff.map((p,i)=>i===lead?(rules.lead?weeklyDaysFor(p):null):i===mgr&&rules.manager?4:rules.regular?weeklyDaysFor(p):null), mb=mgr>=0?1<<mgr:0;
+ const managers=staff.reduce((mask,p,i)=>p.manager?mask|(1<<i):mask,0);
+ const days=rules.manager&&managers?BRANCH_MANAGER_DAYS.map(d=>(d+7-dayOffset)%7):[];
+ const quota=staff.map(p=>p.manager&&rules.manager?4:!p.manager&&p.lead?(rules.lead?weeklyDaysFor(p):null):rules.regular?weeklyDaysFor(p):null);
  const maxStreak=[3,4,5].includes(rules.maxStreak)?rules.maxStreak:4;
- if(rules.streak&&maxStreak===3&&rules.manager&&!rules.managerExempt)return {error:'부장 화~금 고정 근무와 최대 3일 연속 조건이 충돌해요. 부장님을 예외로 두거나 화~금 고정을 끄세요.'};
+ if(rules.streak&&maxStreak===3&&days.length&&!rules.managerExempt)return {error:'부장 화~금 고정 근무와 최대 3일 연속 조건이 충돌해요. 부장님을 예외로 두거나 화~금 고정을 끄세요.'};
  const enforceWeekend=d=>rules.weekend&&BRANCH_WEEKEND(weekday(d));
  const cover=(team,solo,pair)=>rules.operator?coversMachineShift(team,solo,pair):!!team;
- for(const d of days)if(rules.leave&&staff[mgr].off[d])return {error:'부장님의 '+dayName(d)+'요일 필수 휴무가 고정 오픈과 겹쳐요.'};
+ for(const d of days)for(const p of staff)if(p.manager&&rules.leave&&p.off[d])return {error:p.name+'님의 '+dayName(d)+'요일 필수 휴무가 고정 오픈과 겹쳐요.'};
  const locked=DAYS.map((_,d)=>requiredShiftMasks(staff,d));
- for(let d=0;d<7;d++)for(const [i,p] of staff.entries()){
+ for(let d=0;d<7;d++)for(const p of staff){
   const role=p.forcedShifts?.[d];
   if(role!=='open'&&role!=='close')continue;
   const title=dayName(d)+'요일 '+p.name+'님 필수 '+(role==='open'?'오픈':'마감');
   if(rules.leave&&p.off[d])return {error:title+'이 필수 휴무와 겹쳐요.'};
-  if(!p.roles.includes(role)||(i===mgr&&(role==='close'||(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d))))))return {error:title+'을 가능 근무 조건과 함께 배치할 수 없어요.'};
+  if(!p.roles.includes(role)||(p.manager&&(role==='close'||(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d))))))return {error:title+'을 가능 근무 조건과 함께 배치할 수 없어요.'};
  }
  const masks=DAYS.map((_,d)=>{
    let o=0,c=0,to=0,tc=0,po=0,pc=0;staff.forEach((p,i)=>{
-    if((rules.leave&&p.off[d])||(i===mgr&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return;
+    if((rules.leave&&p.off[d])||(p.manager&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return;
     const b=1<<i,lock=p.forcedShifts?.[d];if(p.roles.includes('open')&&lock!=='close'){o|=b;if(qualifiedMachineOperator(p,'open'))to|=b;else if(pairedMachineOperator(p,'open'))po|=b;}
-    if(i!==mgr&&p.roles.includes('close')&&lock!=='open'){c|=b;if(qualifiedMachineOperator(p,'close'))tc|=b;else if(pairedMachineOperator(p,'close'))pc|=b;}
+    if(!p.manager&&p.roles.includes('close')&&lock!=='open'){c|=b;if(qualifiedMachineOperator(p,'close'))tc|=b;else if(pairedMachineOperator(p,'close'))pc|=b;}
    });return {o,c,to,tc,po,pc,any:o|c};
  });
  const pc=new Uint8Array(1<<staff.length);
@@ -253,7 +255,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   const nextNeeded=(prefCycle?.nextForced?.[p.id]??[]).reduce((mask,role,d)=>role?mask|(1<<d):mask,0);
   const needed=locked.reduce((mask,m,d)=>mask|(((m.open|m.close)&(1<<i))?1<<d:0),0);
   const current=patternsFor(available,quota[i]).filter(w=>(w&needed)===needed);
-  const check=rules.streak&&!(i===mgr&&rules.managerExempt);
+  const check=rules.streak&&!(p.manager&&rules.managerExempt);
   if(!check)return current;
   const before=(prior[p.id]??[]).filter(d=>d>=2&&d<=6).reduce((bits,d)=>bits|(1<<(d-2)),0);
   const after=(following[p.id]??[]).filter(d=>d>=0&&d<=4).reduce((bits,d)=>bits|(1<<(d+12)),0);
@@ -261,8 +263,8 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   let possibleNext=null;
   if(nextOff){
    const nextAvailability=DAYS.reduce((bits,_,d)=>{
-    if((rules.leave&&nextOff[p.id]?.[d])||(i===mgr&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
-    if(!p.roles.includes('open')&&(i===mgr||!p.roles.includes('close')))return bits;
+    if((rules.leave&&nextOff[p.id]?.[d])||(p.manager&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
+    if(!p.roles.includes('open')&&(p.manager||!p.roles.includes('close')))return bits;
     return bits|(1<<d);
    },0);
    possibleNext=patternsFor(nextAvailability,quota[i]).filter(w=>(w&nextNeeded)===nextNeeded&&!tooLong(w,127));
@@ -278,7 +280,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   if(pref!=='off2x3')return list.filter(w=>matchesShiftPreference(pref,w,hasPrior?(prior[p.id]??[]):null,hasFollowing?(following[p.id]??[]):null));
   const workedMask=days=>days.reduce((bits,d)=>bits|(1<<d),0);
   const atStart=prefCycle?.first!==false;
-  const useStreak=rules.streak&&!(i===mgr&&rules.managerExempt);
+  const useStreak=rules.streak&&!(p.manager&&rules.managerExempt);
   if(!atStart&&!hasPrior)return list.filter(w=>countTwoDayLeaveBlocks(w,7)>0);
   let paired;
   if(!atStart)paired=[workedMask(prior[p.id]??[])];
@@ -286,8 +288,8 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
   else{
    const off=prefCycle?.nextOff?.[p.id];
    const availability=DAYS.reduce((bits,_,d)=>{
-    if((rules.leave&&off?.[d])||(i===mgr&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
-    if(!p.roles.includes('open')&&(i===mgr||!p.roles.includes('close')))return bits;
+    if((rules.leave&&off?.[d])||(p.manager&&(rules.manager?!days.includes(d):BRANCH_WEEKEND(weekday(d)))))return bits;
+    if(!p.roles.includes('open')&&(p.manager||!p.roles.includes('close')))return bits;
     return bits|(1<<d);
    },0);
    paired=patternsFor(availability,quota[i]);
@@ -314,7 +316,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
  const targetEven=rules.weekend?(total-16)/5:total/7;
  const goal=d=>enforceWeekend(d)?8:rules.busy?(BRANCH_WEEKEND(weekday(d))?8:BRANCH_BUSY(weekday(d))?targetBusy:targetMid):Math.max(2,targetEven);
  const choices=DAYS.map((_,d)=>{
-  const {o,c,to,tc,po,pc:pairedClose,any}=masks[d], forced=(days.includes(d)?mb:0)|locked[d].open, required=forced|locked[d].close, rows=[], target=goal(d);
+  const {o,c,to,tc,po,pc:pairedClose,any}=masks[d], forced=(days.includes(d)?managers:0)|locked[d].open, required=forced|locked[d].close, rows=[], target=goal(d);
   for(let set=any;set;set=(set-1)&any){
    const n=pc[set];if(n<2||(enforceWeekend(d)&&(n<7||n>8))||((set&required)!==required))continue;
    const avail=o&set,must=(set&~c)|forced;
@@ -324,6 +326,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
     if((op&must)!==must||!cover(op,to,po))continue;
     const cl=set^op;if(!cover(cl,tc,pairedClose))continue;
     const balance=Math.abs(pc[op]-pc[cl]);
+    if(weekdaySplitRequired(rules.weekdayBalance,dayOffset,d)&&balance>1)continue;
     if(balance<dist){dist=balance;pair=[op,cl];if(balance===n%2)break;}
    }
    if(pair){
@@ -339,7 +342,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
    }
   }return rows.sort((a,b)=>a.rank-b.rank);
  });
- for(let d=0;d<7;d++)if(!choices[d].length)return {error:dayName(d)+'요일의 필수 인원과 오픈·마감 조건을 함께 맞출 수 없어요.'};
+ for(let d=0;d<7;d++)if(!choices[d].length)return {error:dayName(d)+'요일의 필수 인원과 오픈·마감 조건'+(weekdaySplitRequired(rules.weekdayBalance,dayOffset,d)?' (직원 인원 차이 최대 1명)':'')+'을 함께 맞출 수 없어요.'};
  let mixChecks=0,anyBalancedFallback=null;
  function search(options,maxTries,maxMiss=null){
   if(options.some(x=>!x.length))return {};
@@ -356,7 +359,7 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
     if(!left.every((n,i)=>quota[i]==null||!n))return false;
     if(!rules.shiftMix)return true;
     if(++mixChecks>32){stop=true;return false;}
-    const proposal=mixWeeklyShifts(out,staff,{operator:rules.operator,firstOnly:true,exactBudget:6000,relaxBudget:12000});
+    const proposal=mixWeeklyShifts(out,staff,{operator:rules.operator,weekdayBalance:rules.weekdayBalance,dayOffset,firstOnly:true,exactBudget:6000,relaxBudget:12000});
     if(!proposal)return false;
     if(!proposal.uneven){bestMix=proposal;return true;}
     if(!anyBalancedFallback||proposal.uneven<anyBalancedFallback.uneven)anyBalancedFallback=proposal;
@@ -395,10 +398,10 @@ function scheduleBranch(staff,prior={},following={},settings={},nextOff=null,sea
  if(!found.days)found=search(nearRows,120000*searchScale);
  if(!found.days)found=search(choices,650000*searchScale);
  if(!found.days&&anyBalancedFallback)found={days:anyBalancedFallback.days};
- return found.days?{days:found.days,roles:['open','close']}:{error:found.stop?'계산 한도에 도달했어요. 필수 휴무, 조작 가능자, 오픈·마감 균형 조건을 확인해 주세요.':'체크된 편성 조건을 모두 만족하는 배정을 찾지 못했어요. 필수 휴무, 주간 근무일수, 연속 근무 제한을 확인해 주세요.'};
+ return found.days?{days:found.days,roles:['open','close']}:{error:found.stop?'계산 한도에 도달했어요. 필수 휴무, 조작 가능자, 오픈·마감 균형 조건을 확인해 주세요.':'체크된 편성 조건을 모두 만족하는 배정을 찾지 못했어요. 필수 휴무, 주간 근무일수, 연속 근무 제한'+(rules.weekdayBalance?', 평일 오픈·마감 인원 균형':'')+'을 확인해 주세요.'};
 }
 // Optimize all contiguous days together for the chosen daily rosters.
-function minimizeQuickTurns(rows,staff,before=[],after=[],operator=true,locks=null){
+function minimizeQuickTurns(rows,staff,before=[],after=[],operator=true,locks=null,options={}){
  if(!rows.length||!staff.length||staff.length>BRANCH_STAFF_LIMIT)return rows;
  const length=1<<staff.length, byId=new Map(staff.map((p,i)=>[p.id,1<<i]));
  const mask=ids=>ids.reduce((b,id)=>b|(byId.get(id)??0),0);
@@ -427,6 +430,7 @@ function minimizeQuickTurns(rows,staff,before=[],after=[],operator=true,locks=nu
   }
   for(let o=avail;o;o=(o-1)&avail){
    const c=team^o;if((o&forced)!==forced||(o&locked.open)!==locked.open||(c&locked.close)!==locked.close||!cover(o,soloO,pairO)||!cover(c,soloC,pairC))continue;
+   if(weekdaySplitRequired(options.weekdayBalance,options.dayOffset??0,d)&&Math.abs(count[o]-count[c])>1)continue;
    const incoming=last?costs[o]:count[mask(before)&o]*weight;
    trace.push({o,c,from:last?from[o]:-1,cost:incoming+2*Math.abs(count[o]-count[c])+Number(o!==old)});
   }

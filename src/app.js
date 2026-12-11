@@ -620,11 +620,12 @@
  const ruleLabels=[
   ['leave','필수 휴무 우선','등록한 날짜에는 배치하지 않아요.'],
   ['weekend','토·일 각각 직원 7~8명','고정 알바 인원은 별도예요.'],
+  ['weekdayBalance','평일 직원 오픈·마감 반반','월~금 직원만 계산해 짝수는 반반, 홀수는 최대 1명 차이로 편성해요.'],
   ['busy','일·월·금·토 우선 배치','가능한 범위에서 이 요일에 더 배치해요.'],
   ['operator','오픈·마감 기계 조작 조건','각 교대에 1순위 1명 또는 2순위 2명이 필요해요.'],
   ['regular','일반 직원 주간 근무일수','직원 관리에 저장한 주 4일제·주 5일제를 적용해요.'],
-  ['lead','책임 주간 근무일수','직원 관리에 저장한 근무일수를 적용하고 오픈·마감 모두 배치할 수 있어요.'],
-  ['manager','부장 화~금 오픈 고정','고정을 풀면 평일 오픈으로만 편성해요.'],
+  ['lead','책임 주간 근무일수','지정된 책임에게 저장한 근무일수를 적용하며, 오픈·마감 모두 배치할 수 있어요.'],
+  ['manager','부장 화~금 오픈 고정','지정된 부장에게만 적용해요. 고정을 풀면 평일 오픈으로만 편성해요.'],
   ['part','고정 알바 배치','등록된 오픈·평일 마감·주말 마감 일정대로 배치해요. 끄면 고정 알바 배정을 하지 않아요.'],
   ['streak','연속 근무 제한','주·월 경계에서도 이어서 계산해요. 고정 알바는 제외예요.'],
   ['preference','직원별 휴무·근무 선호 반영','숙련도 옆에서 고른 패턴을 가능한 범위에서 우선해요.'],
@@ -657,14 +658,12 @@
     const exemption=el('label'), box=el('input');box.type='checkbox';box.checked=!!r.managerExempt;box.disabled=!r.streak;
     box.id='condition-managerExempt';box.onchange=()=>change('managerExempt',box.checked);
     exemption.append(box,el('span','부장님 예외'));tools.append(maxLabel,exemption);card.append(tools);
-    if(r.streak&&r.maxStreak===3&&r.manager&&!r.managerExempt)card.append(el('p','부장 화~금 고정과 충돌해요. 부장님을 예외로 두거나 화~금 고정을 해제하세요.','summary-error'));
+    if(r.streak&&r.maxStreak===3&&r.manager&&!r.managerExempt&&activeRoster().some(p=>p.manager))card.append(el('p','부장 화~금 고정과 충돌해요. 부장님을 예외로 두거나 화~금 고정을 해제하세요.','summary-error'));
    }
    list.append(card);
   }
  }
  function rosterError(){
-  const r=monthRules(), m=activePeople().filter(p=>p.kind==='staff'&&p.manager).length, l=activePeople().filter(p=>p.kind==='staff'&&p.lead).length;
-  if((r.manager&&m!==1)||(r.lead&&l!==1)||m>1||l>1)return '켜진 조건에 맞게 부장·책임을 각각 1명씩 확인해 주세요.';
   if(activeRoster().length>BRANCH_STAFF_LIMIT)return '한 번에 편성할 수 있는 직원은 최대 '+BRANCH_STAFF_LIMIT+'명이에요.';
   return null;
  }
@@ -758,7 +757,7 @@
     for(const [i,[,result]] of block.entries()){
      const before=i?block[i-1][1].staff.days[6][1]:prev;
      const after=i+1<block.length?block[i+1][1].staff.days[0][0]:next;
-     const best=mixWeeklyShifts(result.staff.days,result.roster.filter(p=>p.kind==='staff'),{before,after,operator:monthRules().operator,quick:true});
+     const best=mixWeeklyShifts(result.staff.days,result.roster.filter(p=>p.kind==='staff'),{before,after,operator:monthRules().operator,weekdayBalance:monthRules().weekdayBalance,dayOffset:weekday(block[i][0],0),quick:true});
      if(best)result.staff.days=best.days;
     }
    }else{
@@ -766,7 +765,7 @@
      open:result.roster.filter(p=>p.forcedShifts?.[d]==='open').map(p=>p.id),
      close:result.roster.filter(p=>p.forcedShifts?.[d]==='close').map(p=>p.id)
     })));
-    const best=minimizeQuickTurns(rows,staff,prev,next,monthRules().operator,locks);
+    const best=minimizeQuickTurns(rows,staff,prev,next,monthRules().operator,locks,{weekdayBalance:monthRules().weekdayBalance,dayOffset:weekday(first,0)});
     block.forEach(([,result],i)=>{result.staff.days=best.slice(i*7,(i+1)*7);});
    }
    block=[];
@@ -794,7 +793,7 @@
    return [r?.staff.error,r?.part.error].filter(Boolean).map(e=>start+' 주: '+e);
   });
   const current=JSON.stringify(monthRules());
-  const changed=done.some(d=>JSON.stringify({...BRANCH_RULES,...holder.weeks[d].result.rules})!==current);
+  const changed=done.some(d=>JSON.stringify({...BRANCH_RULES,weekdayBalance:false,...holder.weeks[d].result.rules})!==current);
   const status=$('monthStatus');status.replaceChildren(el('span',all.length+'주 중 '+done.length+'주 편성'+(errors.length?' · 아래 주를 확인하세요.':'')));
   if(changed)status.append(el('p','기존 표는 이전 편성 조건으로 만든 결과예요. 새 조건으로 바꾸려면 근무표 만들기를 누르세요.','quiet'));
   if(done.length)status.append(el('p','현재 표의 마감 → 다음 날 오픈: '+quickTurnCount(all)+'건','quiet'));
@@ -1016,11 +1015,11 @@
   labels.forEach((title,r)=>{const tr=el('tr');const head=el('th',title);head.scope='row';tr.append(head);
    data.forEach((line,d)=>{const td=el('td',null,isWeekend(weekday(holder.active,d))?'weekend':'');if(!line[r])td.textContent='미편성';else if(!line[r].length)td.textContent='—';else line[r].forEach((x,i)=>{
     if(i)td.append(document.createTextNode(' / '));
-    td.append(colorRole(el('span',x.t+(x.q&&(r===0||r===2)?' ✓':x.q?' (필수)':''),'role-name'),x.displayRole));
+    td.append(el('span',x.t+(x.q&&(r===4||r===5)?' (필수)':''),'weekly-result-token'));
    });tr.append(td);});
    b.append(tr);
   });t.append(b);out.append(t);
-  const stats=$('summary');stats.replaceChildren(el('p','✓ 오픈·마감 단독 조작 가능 · (필수) 요청 휴무','quiet'));printView();
+  const stats=$('summary');stats.replaceChildren(el('p','(필수) 요청 휴무','quiet'));printView();
  }
  function exportableWeeks(){
   return monthWeeks().filter(start=>{
@@ -1042,13 +1041,14 @@
   const range=rollingStart(),bytes=rosterXlsx(month,dates,labels,range?range+' ~ '+datePlus(range,34):null),url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),a=el('a');a.href=url;a.download='오토스테이_천안아산점_'+(range||month)+(partial?'_부분편성':'')+'_근무표.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
  };
 
- function fillPrintCell(td,list,kind,circleLeaveName=false){
+ function fillPrintCell(td,list,kind,allPeople=false){
   for(let i=0;i<list.length;i++){
-   const {t,q,displayRole}=list[i];if(i)td.append(document.createTextNode(' / '));
-   const name=el('span',t+(q&&kind==='job'?' ✓':''),
-    q?(kind==='job'?'qualified':kind==='off'?'mandatory'+(circleLeaveName?' requested-name-ring':''):''):'');
-   if(q&&kind==='off'&&circleLeaveName)name.setAttribute('aria-label',t+' 요청한 필수 휴무');
-   if(displayRole){name.classList.add('role-name');colorRole(name,displayRole);}
+   const {t,q,displayRole,id}=list[i];if(i)td.append(document.createTextNode(' / '));
+   const name=el('span',t,q&&kind==='off'?'mandatory'+(allPeople?' requested-name-ring':''):'');
+   if(q&&kind==='off'&&allPeople)name.setAttribute('aria-label',t+' 요청한 필수 휴무');
+   if(id)name.classList.add('preview-worker-name');
+   if(allPeople&&id)name.classList.add('all-preview-name');
+   else if(displayRole){name.classList.add('role-name');colorRole(name,displayRole);}
    td.append(name);
   }
   if(list.map(x=>x.t).join(' / ').length>32)td.dataset.dense='true';
@@ -1085,7 +1085,7 @@
    const stamp=rollingStart()?'5주':holder.month.replace('-','.');
    root.append(el('div','AUTOSTAY 천안아산점 · '+stamp+' 근무표'+(person?' · '+person.name:''),'print-name'));
    const details=el('div',null,'print-caption');
-   details.append(el('span',printStart+' ~ '+end),el('span',person?'✓ 단독 조작 가능 · 빨간 동그라미는 요청한 필수 휴무':'✓ 단독 조작 가능 · 빨간 동그라미는 요청한 필수 휴무'));root.append(details);
+   details.append(el('span',printStart+' ~ '+end),el('span','빨간 동그라미는 요청한 필수 휴무'));root.append(details);
    for(let w=0;w<span;w++){
     const start=datePlus(printStart,w*7),data=weekData(start),res=data?.result;
     const table=el('table',null,'print-table'),cols=el('colgroup'),body=el('tbody');
@@ -1117,7 +1117,7 @@
        if(j===0||j===2){
         const cut=Math.ceil(list.length/2);
         for(const group of [list.slice(0,cut),list.slice(cut)]){
-         const td=el('td');fillPrintCell(td,group,'job');tr.append(td);
+         const td=el('td');fillPrintCell(td,group,'job',!person);tr.append(td);
         }
        }else{
         const td=el('td');td.colSpan=2;fillPrintCell(td,list,j===4||j===5?'off':'',!person);tr.append(td);
@@ -1176,7 +1176,38 @@
     if(h>0)sheet.style.setProperty('--print-fit', String(Math.min(1, available/h)));
    }catch{sheet.style.removeProperty('--print-fit');}finally{frame.remove();}
  }
- $('printNow').onclick=()=>{fitPrintPage();window.print();};
+ const largePreview=$('largeRosterPreview'),largeScroll=$('largePreviewScroll');
+ let largeFit=true;
+ function resizeLargePreview(){
+  if(!largePreview.open||!largeScroll.firstElementChild)return;
+  const style=getComputedStyle(largeScroll);
+  const available=Math.max(1,largeScroll.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0));
+  const sheet=largeScroll.firstElementChild, width=Math.max(largeFit?920:1120,available);
+  sheet.style.width=width+'px';
+  sheet.style.zoom=String(largeFit?Math.min(1,available/width):1);
+ }
+ function setLargePreviewFit(fit){
+  largeFit=fit;
+  $('largePreviewFit').setAttribute('aria-pressed',String(fit));
+  $('largePreviewReadable').setAttribute('aria-pressed',String(!fit));
+  largeScroll.scrollLeft=0;resizeLargePreview();
+ }
+ $('openLargePreview').onclick=()=>{
+  if(largePreview.open)return;
+  const sheet=$('printSheet').cloneNode(true);sheet.removeAttribute('id');sheet.style.removeProperty('--print-fit');
+  largeScroll.replaceChildren(sheet);largePreview.showModal();
+  largeScroll.scrollTop=0;setLargePreviewFit(true);
+ };
+ $('closeLargePreview').onclick=()=>largePreview.close();
+ $('largePreviewFit').onclick=()=>setLargePreviewFit(true);
+ $('largePreviewReadable').onclick=()=>setLargePreviewFit(false);
+ largePreview.addEventListener('close',()=>{if(!largePreview.open)largeScroll.replaceChildren();});
+ if(typeof ResizeObserver==='function')new ResizeObserver(resizeLargePreview).observe(largeScroll);
+ window.addEventListener('resize',resizeLargePreview);
+ $('printNow').onclick=()=>{
+  // Print the original sheet (same selected person and date range), not the screen-scaled copy.
+  largePreview.close();fitPrintPage();window.print();
+ };
  window.addEventListener('beforeprint',fitPrintPage);
  setMonth(holder.month,{keepStart:true});toggleKind();
 

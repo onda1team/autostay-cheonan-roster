@@ -102,6 +102,8 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 .leave-owner{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.leave-summary-row button.leave-person-clear{color:#8c2720;background:#fff1ef;border:1px solid #e6c2be;border-radius:7px;font-size:18px;line-height:1;padding:0 7px;min-width:28px}.leave-person-clear:hover{background:#fbdedb}
 .preview-picker{display:flex;gap:6px;align-items:center;font-weight:750;font-size:13px}.preview-picker select{width:auto;max-width:180px}.print-panel .row button{white-space:nowrap}
 .requested-date-ring{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;padding-inline:1px;border:1.5px solid #c82323;border-radius:50%;color:#a31818;font-weight:850;line-height:1;vertical-align:middle}@media print{.requested-date-ring{min-width:1.4em;height:1.4em;border-width:.35mm}}
+.print-table .preview-worker-name{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.print-sheet .all-preview-name{color:#000}
 .requested-name-ring{display:inline-block;border:1.3px solid #c82323;border-radius:50%;padding:0 .25em;line-height:1.05;white-space:nowrap}@media print{.requested-name-ring{border-width:.27mm;padding-inline:.22em}}
 
 .app-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;max-width:420px}
@@ -150,7 +152,7 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 #archiveImportTop{margin:12px 0 0}#archiveImportTop p{margin:4px 0}
 .annual-drag-grip{position:absolute;top:0;left:0;line-height:1;padding:5px 3px;touch-action:none;cursor:grab;font-size:.8rem;color:inherit;opacity:.8;user-select:none}.annual-sign[draggable=true]{padding-top:16px}.annual-sign[data-dragging=true]{opacity:.55}
 .annual-roster-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;margin-top:6px}.annual-roster-actions button,.annual-roster-actions summary{font-size:.82rem}.annual-roster-actions button{margin:2px}.annual-roster-actions details{min-width:0}
-.annual-carry{display:flex;align-items:end;flex-wrap:wrap;gap:3px 10px;margin:8px 0 12px}.annual-carry p{flex-basis:100%;margin:1px 0}.annual-carry .preview-picker{font-size:.83rem}.annual-sign .sign-estimate{font-size:clamp(9px,2.4vw,12px);color:#d0e5e7}
+.annual-carry{display:flex;align-items:end;flex-wrap:wrap;gap:3px 10px;margin:8px 0 12px}.annual-carry p{flex-basis:100%;margin:1px 0}.annual-carry .preview-picker{font-size:.83rem}.annual-holiday-forecast{font-size:clamp(.58rem,2.35vw,.77rem);color:#dcecff;line-height:1.18;max-width:100%;overflow-wrap:anywhere;font-weight:650}.annual-holiday-summary{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-top:8px;padding:6px 0}.annual-holiday-summary strong{white-space:normal}.annual-sign .sign-estimate{font-size:clamp(9px,2.4vw,12px);color:#d0e5e7}
 .annual-sign .sign-unknown{font-size:clamp(8px,2.45vw,12px);color:#d0e5e7;text-shadow:none}
 #skillPanel.skill-roster-only :is(.skill-head,.skill-row){grid-template-columns:minmax(65px,.75fr) minmax(115px,1fr) minmax(150px,1.45fr) minmax(115px,1fr)}
 #skillPanel.skill-roster-only .skill-row>*{grid-column:auto;grid-row:auto}
@@ -186,6 +188,33 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 .annual-record-delete{font-size:12px;min-height:34px;padding:4px 8px;white-space:nowrap}
 #staffView .neon-name .hire-missing,.annual-roster-neon .annual-sign .hire-missing{display:inline-block;max-width:100%;padding:2px 4px;border-radius:4px;background:#3a2c13;color:#ffe292;border:1px solid #b68b41;font-weight:750;font-size:clamp(8px,2.35vw,12px);line-height:1.08;overflow-wrap:anywhere;text-shadow:none}
 #forceCalendar button{white-space:nowrap}#forceCalendar button small{display:block;font-size:.65rem;line-height:1.2}#forceCalendar button[data-shift=close]:not([data-pending=true]){background:#f5e7ff;color:#4b235d}
+
+#largeRosterPreview{box-sizing:border-box;background:#f1f5f3;color:#182923;border:1px solid #d0ddd6;border-radius:14px;width:calc(100% - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none;padding:0;overflow:hidden}
+#largeRosterPreview[open]{display:flex;flex-direction:column}
+#largeRosterPreview::backdrop{background:rgba(10,27,22,.65)}
+body:has(#largeRosterPreview[open]){overflow:hidden}
+.large-preview-header{background:#fff;flex:none;border-bottom:1px solid #dce6e2;padding:12px 16px}
+.large-preview-title,.large-preview-controls,.large-preview-modes{display:flex;align-items:center;gap:8px}
+.large-preview-title,.large-preview-controls{justify-content:space-between;flex-wrap:wrap}
+.large-preview-title h2{font-size:1.2rem;margin:0}
+.large-preview-controls{margin-top:6px}
+.large-preview-controls button,.large-preview-title button{min-height:40px;font-size:.875rem}
+.large-preview-modes button[aria-pressed="true"]{background:#dcefe7;border-color:#548473;color:#143a2e;font-weight:750}
+#largePreviewScroll{flex:1;min-height:0;overflow:auto;padding:12px 16px;overscroll-behavior:contain}
+#largePreviewScroll .print-sheet{box-sizing:border-box;min-width:0}
+#largePreviewScroll .print-table{font-size:clamp(.875rem,1.25vw,1.125rem)}
+#largePreviewScroll .print-table td,#largePreviewScroll .print-table th{padding:5px 3px}
+@media(max-width:600px){
+ #largeRosterPreview{width:100%;height:100dvh;border:0;border-radius:0}
+ .large-preview-header{padding:8px}
+ .large-preview-controls,.large-preview-modes{gap:4px}
+ .large-preview-controls button{padding-inline:8px}
+ #largePreviewScroll{padding:8px}
+}
+@media print{#largeRosterPreview,#largeRosterPreview::backdrop{display:none!important}}
+
+#out table th,#out table td,#out .weekly-result-token{color:#000}
+#out .weekly-result-token{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 </style></head><body><main>
 <header class="hero"><small>오토스테이 천안아산점</small><h1>근무표 · 연차표</h1></header>
 <div class="app-tabs" role="tablist" aria-label="관리 화면"><button id="rosterTab" type="button" role="tab" aria-selected="true" aria-controls="rosterView">근무표</button><button id="leaveTab" type="button" role="tab" aria-selected="false" aria-controls="annualView" tabindex="-1">연차표</button><button id="staffTab" type="button" role="tab" aria-selected="false" aria-controls="staffView" tabindex="-1">직원 관리</button></div>
@@ -228,7 +257,7 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
 <div id="variantPanel" hidden><p id="variantStatus" class="quiet" role="status"></p><div id="variantPreview" class="tableWrap"></div><div class="row"><button id="applyVariant" type="button" class="primary" hidden>이 근무표 적용</button><button id="closeVariant" type="button">닫기</button></div></div><p class="quiet">위에서 체크한 조건으로 선택한 기간의 근무표를 만들어요. 새로 만들면 같은 기간의 기존 결과가 바뀌어요.</p><p id="monthStatus" class="quiet" role="status"></p></section>
 <section class="card" id="result" hidden><h2>주차별 편성 결과</h2><label class="review-week">상세 보기 <select id="resultWeek" aria-label="결과를 볼 주"></select></label><p id="status" role="status"></p><div id="alternativePanel" hidden><button id="findAlternative" type="button">다른 배치 찾기</button><p id="alternativeStatus" class="quiet" role="status"></p><div id="alternativePreview"></div><button id="applyAlternative" type="button" class="primary" hidden>이 배치 적용</button></div><p id="appliedAlternative" class="quiet" role="status"></p><div class="tableWrap" id="out"></div><div id="summary"></div></section>
 <section class="print-panel" id="printPanel">
-<div class="row split"><h2>근무표 미리보기</h2><div class="row"><label class="preview-picker">근무자 선택 <select id="previewPerson"><option value="">전체 근무자</option></select></label><button type="button" class="primary" id="printNow">A4 한 장 인쇄</button><button type="button" id="csv" disabled>엑셀 다운로드</button></div></div>
+<div class="row split"><h2>근무표 미리보기</h2><div class="row"><label class="preview-picker">근무자 선택 <select id="previewPerson"><option value="">전체 근무자</option></select></label><button type="button" class="primary" id="openLargePreview" aria-haspopup="dialog">크게 보기</button><button type="button" id="csv" disabled>엑셀 다운로드</button></div></div>
 <p class="muted">편성하지 않은 주는 ‘미편성’으로 표시됩니다. A4 인쇄에는 미리보기에서 선택한 근무자만 나오며, 엑셀은 전체 근무표로 내려받아요.</p>
 <p id="excelStatus" class="quiet" aria-live="polite"></p>
 <details id="printOptions"><summary>인쇄 범위 설정</summary>
@@ -289,6 +318,7 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
   <p id="annualSummary" class="quiet" aria-live="polite"></p><p id="annualHireInfo" class="quiet"></p>
   <div id="annualCarryGroup" class="annual-carry" hidden><label class="preview-picker"><span id="annualCarryLabel">전년도 잔여 연차 이월</span><select id="annualCarryMode"><option value="off">끄기</option><option value="underOne">1년 미만 직원만</option><option value="all">전체 직원</option></select></label><span id="annualCarryInfo" class="quiet" role="status"></span><p id="annualCarryAmount" class="quiet" hidden></p></div>
   <div id="annualStats" class="annual-stats" aria-live="polite"><div>발생 시간<strong id="annualEarned">—</strong></div><div>사용 시간<strong id="annualUsed">—</strong></div><div>남은 시간<strong id="annualLeft">—</strong></div></div>
+  <div id="annualHolidaySummary" class="annual-holiday-summary" hidden><strong>명절 제외 예상 잔액 <span id="annualHolidayEstimate"></span></strong><span id="annualHolidayNote" class="quiet"></span></div>
 
  </section>
  <div id="annualArchive" hidden>
@@ -344,4 +374,17 @@ main{margin-top:12px}.hero{display:flex;align-items:center;flex-wrap:wrap;gap:3p
  </div>
 </section>
 <script type="application/json" id="archiveData">{"dateEntries":[],"invalidDates":[],"summaries":{"잔여 시간":[["정섭",8],["김우섭",33.5],["박성현",-0.5],["방병용",34],["김효겸",null],["조상현",null],["고건",null],["박서준",null]],"주4일제 사용 합계":[["김우섭",9,1,49.5,11,60.5,null],["박성현",13,1,71.5,11,82.5,null],["방병용",8,4,44,44,88,32.0],["김효겸",2,1,11,11,22,null],["조상현",3,1,16.5,11,27.5,null],["고건",2,1,11,11,22,null],["박서준",1,2,5.5,22,27.5,null]],"주5일제 사용 합계":[["정섭",11,0,88,24,112],["재혁",null,1,4,22,26],["우섭",null,1,4,22,26],["성현",1,2,16,22,38],["병용",null,2,8,22,30],["효겸",null,1,4,0,4]]}}</script>
-</main><script>/* SOLVER */</script><script>/* XLSX *//* APP */</script><script>/* ANNUAL */</script></body></html>
+</main>
+<dialog id="largeRosterPreview" aria-labelledby="largePreviewTitle">
+ <header class="large-preview-header">
+  <div class="large-preview-title"><h2 id="largePreviewTitle">근무표 크게 보기</h2><button type="button" id="closeLargePreview">닫기</button></div>
+  <div class="large-preview-controls">
+   <div class="large-preview-modes" role="group" aria-label="미리보기 크기">
+    <button type="button" id="largePreviewFit" aria-pressed="true">화면에 맞춤</button>
+    <button type="button" id="largePreviewReadable" aria-pressed="false">글자 크게</button>
+   </div>
+   <button type="button" class="primary" id="printNow">A4 한 장 인쇄</button>
+  </div>
+ </header>
+ <div id="largePreviewScroll" tabindex="0" role="region" aria-label="근무표 미리보기 표"></div>
+</dialog><script>/* SOLVER */</script><script>/* XLSX *//* APP */</script><script>/* ANNUAL */</script></body></html>
